@@ -16,7 +16,18 @@ function konec(int $kod, string $text): void {
 
 // Jeden řádek textu, bez řídicích znaků, omezená délka
 function pole(string $klic, int $max): string {
-    $h = $_POST[$klic] ?? '';
+    return cisty($_POST[$klic] ?? '', $max);
+}
+
+// Víc zaškrtnutých možností spojí čárkou
+function vyber(string $klic): string {
+    $h = $_POST[$klic] ?? [];
+    if (!is_array($h)) return '';
+    $h = array_map(function ($x) { return cisty($x, 60); }, array_slice($h, 0, 12));
+    return implode(', ', array_filter($h, 'strlen'));
+}
+
+function cisty($h, int $max): string {
     if (!is_string($h)) return '';
     $h = preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $h) ?? '';
     preg_match('/^.{0,' . $max . '}/us', trim($h), $m);
@@ -28,15 +39,16 @@ if (pole('web', 50) !== '') konec(200, 'Děkujeme.'); // skryté pole vyplní je
 
 $jmeno = pole('jmeno', 80);
 $telefon = pole('telefon', 20);
-$sluzba = pole('sluzba', 60);
-if ($jmeno === '' || $sluzba === '' || !preg_match('/^[0-9+ ]{9,17}$/', $telefon)) {
+$sluzba = vyber('sluzba');
+$kdy = vyber('kdy');
+if ($sluzba === '') konec(422, 'Vyberte prosím aspoň jednu službu.');
+if ($jmeno === '' || !preg_match('/^[0-9+ ]{9,17}$/', $telefon)) {
     konec(422, 'Zkontrolujte prosím jméno a telefon.');
 }
 
 $radky = ['Nová poptávka z webu', '', 'Služba: ' . $sluzba];
-foreach (['delka' => 'Délka vlasů', 'kdy' => 'Kdy se hodí'] as $k => $popis) {
-    if (pole($k, 30) !== '') $radky[] = $popis . ': ' . pole($k, 30);
-}
+if (pole('delka', 30) !== '') $radky[] = 'Délka vlasů: ' . pole('delka', 30);
+if ($kdy !== '') $radky[] = 'Kdy se hodí: ' . $kdy;
 array_push($radky, 'Jméno: ' . $jmeno, 'Telefon: ' . $telefon);
 if (pole('poznamka', 400) !== '') $radky[] = 'Poznámka: ' . pole('poznamka', 400);
 
