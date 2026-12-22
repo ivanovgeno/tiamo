@@ -26,6 +26,10 @@ Druhý příkaz vytvoří ostrou verzi a odmítne to, dokud chybí povinné úda
 3. V administraci zapněte HTTPS a přesměrování na něj.
 4. Pošlete zkušební poptávku a ověřte, že dorazila.
 
+## Logo
+
+Překreslené do vektoru podle obrázku neonu: `web/logo.svg` (celé), `logo-napis.svg` a `logo-zlate.svg` (jen nápis), `logo-neon.svg` (pro záři v patičce), `ikona.svg` (ikona v prohlížeči).
+
 ## Videa
 
 Soubor `.mp4` na výšku a náhledový obrázek dejte do `web/video` a přidejte je do `videa` v `udaje.json`. Doporučená velikost je 720 × 1280 a do 8 MB. Přehrávají se přímo na webu, bez vloženého Instagramu a jeho cookies.

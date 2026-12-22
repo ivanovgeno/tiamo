@@ -23,7 +23,8 @@ připravujeme nový web salonu Tiamo. Aby mohl jít ven, potřebujeme od vás:
 
 7. Tým: jméno, zaměření a portrét každé kadeřnice
 8. Recenze: 3 skutečné, se jménem a místem, kde je klientka napsala
-9. Logo, pokud ho máte
+9. Logo: překreslili jsme ho podle obrázku. Prosíme o kontrolu, nebo o původní
+   soubor od grafika (PDF, SVG, AI), pokud ho máte
 
 Prosíme také o potvrzení, že platí:
    - nabízíte dárkové poukazy (na službu i na částku)
