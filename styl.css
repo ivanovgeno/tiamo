@@ -76,3 +76,9 @@ dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-
 .vd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.v{position:relative;aspect-ratio:9/16;background:#111;overflow:hidden}.v.sl0{background:none}.v video{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .6s}.v:hover video,.v.on video{filter:none}.vd p{margin-top:12px}
 .v button{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer}.v button:focus-visible{outline-offset:-6px}.v button::after{content:"";position:absolute;left:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/28px no-repeat;transition:transform .2s}.v:hover button::after{transform:scale(1.08)}.v.on button{display:none}
 @media(max-width:760px){.vd{grid-template-columns:repeat(4,62vw);overflow-x:auto;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-snap-type:x mandatory;scroll-padding:var(--g)}.vd>div{scroll-snap-align:start}}
+/* logo */
+.lg{display:block;flex:none}.lg img{width:auto;height:54px}header{padding-block:12px}.vo img{width:min(62%,340px);height:auto}
+.neon{display:grid;place-items:center;padding:clamp(40px,6vw,90px) var(--g) clamp(80px,9vw,140px)}.neon img{width:min(540px,76vw);height:auto;object-fit:contain;filter:drop-shadow(0 0 2px #ffb545) drop-shadow(0 0 12px #ff8c1acc) drop-shadow(0 0 46px #c25a0a99)}
+.neon.ceka img{opacity:.13;filter:none}.neon.sviti img{animation:neon 1.1s linear both}
+@keyframes neon{0%,14%,24%,46%{opacity:.13}15%,23%{opacity:.75}47%,58%{opacity:1}59%,66%{opacity:.4}67%,100%{opacity:1}}
+@media(max-width:760px){.lg img{height:44px}}
