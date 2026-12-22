@@ -5,7 +5,8 @@ připravujeme nový web salonu Tiamo. Aby mohl jít ven, potřebujeme od vás:
 1. Kontakt: přesná adresa s PSČ, telefon, e-mail, Instagram
 2. Otevírací doba: pondělí až pátek, sobota, neděle
 3. Provozovatel: jméno nebo název firmy a IČO
-4. Doména: máte už webovou adresu, nebo ji máme zařídit?
+4. E-mail, na který mají chodit poptávky z webu
+   (web poběží na salontiamo.cz, můžeme založit třeba info@salontiamo.cz)
 
 5. Ceník v Kč (stačí cena „od“):
    - Střih: krátké vlasy, po ramena, dlouhé vlasy
@@ -30,5 +31,11 @@ Prosíme také o potvrzení, že platí:
    - mytí je součástí střihu i barvy
    - k barvení a regeneraci patří masáž hlavy
    - poptávky, ze kterých nic nevznikne, smažete do tří měsíců
+
+A k samotnému vzhledu:
+   - Co se vám na webu líbí nejvíc?
+   - Co byste změnili nebo vynechali?
+   - Sedí vám černobílý styl se zlatou, nebo chcete víc barvy?
+   - Chybí na webu něco, na co se klientky často ptají?
 
 Děkujeme

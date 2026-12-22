@@ -7,6 +7,9 @@ const sl=$('.sl');if(sl){const r=$('input',sl),set=()=>sl.style.setProperty('--x
 const gl=$('.gl'),dl=$('dialog');if(gl){let cur;const all=$$('button',gl);$('.fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('.fl button').forEach(x=>x.setAttribute('aria-pressed',x===b));all.forEach(p=>p.hidden=b.textContent!=='Vše'&&!p.dataset.t.includes(b.textContent))};
 const show=b=>{cur=b;const m=$('img',b),d=$('img',dl);d.src=m.getAttribute('src');d.alt=$('p',dl).textContent=m.alt},step=d=>{const v=all.filter(b=>!b.hidden);show(v[(v.indexOf(cur)+d+v.length)%v.length])};
 gl.onclick=e=>{const b=e.target.closest('button');if(b){show(b);dl.showModal()}};dl.onclick=e=>{const b=e.target.closest('button');if(b)+b.dataset.n?step(+b.dataset.n):dl.close()};dl.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}}
+// Videa: přehraje se jen po kliknutí a vždy jen jedno
+$$('.v button').forEach(b=>b.onclick=()=>{const v=b.previousElementSibling;$$('.v video').forEach(x=>x!==v&&x.pause());b.parentNode.classList.add('on');v.controls=true;v.focus();v.play()});
+$$('.v video').forEach(v=>v.onended=()=>{v.parentNode.classList.remove('on');v.controls=false;v.load()});
 // Poptávka
 const f=$('form');if(f){const o=$('output',f),b=$('.btn',f),syn=()=>$$('.len',f).forEach(x=>x.disabled=x.hidden=$('[name=sluzba]:checked',f).value==='Dárkový poukaz');f.onchange=syn;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a){$$('[name=sluzba]',f).forEach(x=>x.checked=x.value===a.dataset.pick);syn()}});
