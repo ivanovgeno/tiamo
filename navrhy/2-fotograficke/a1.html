@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiamo: Večerní</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:wght@400;500&family=Figtree:wght@400;600&display=swap"><link rel="stylesheet" href="base.css"><style>
+:root{--d:"Ibarra Real Nova",Georgia,serif;--t:Figtree,system-ui,sans-serif;--bg:#0d0b0a}
+.hero{min-height:calc(100svh - 78px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero>div:first-child{padding:40px var(--g) 64px;display:flex;flex-direction:column;justify-content:flex-end}
+h1{font-size:clamp(46px,5.9vw,96px)}.hero p{font-size:20px;max-width:34ch;margin:24px 0 34px;color:#d9d0c3}.hero .ph{max-height:calc(100svh - 78px)}.hero img{object-position:50% 20%}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:50px;border-top:1px solid var(--line)}.intro h2,.sv h2,.bk h2{font-size:clamp(38px,4.6vw,72px)}.intro p{font-size:clamp(20px,1.8vw,27px);line-height:1.5}
+.sv{padding-top:0}.sv ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 28px;margin-top:48px}.sv .ph{aspect-ratio:4/5}.sv a{text-decoration:none}.sv h3{font-size:30px;margin:18px 0 4px}.sv li p{color:var(--mute)}
+.pr{display:grid;grid-template-columns:1.45fr 1fr;gap:8px;height:88svh;min-height:560px}.pr div:last-child img{object-position:50% 25%}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:50px}
+@media(max-width:760px){.hero .btn{display:none}.hero p{margin-bottom:0!important}.hero,.intro,.bk{grid-template-columns:minmax(0,1fr);gap:26px}.hero{gap:0}.hero .ph{order:-1;height:56svh}.hero>div:first-child{padding-block:30px 48px}.sv ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}.sv h3{font-size:23px}.sv li p{font-size:16px}.pr{grid-template-columns:1fr;height:auto}.pr .ph{height:58svh}}
+</style></head><body><header><a class="logo" href="#uvod">Tiamo</a><nav><a href="#sluzby">Služby</a><a href="#prace">Naše práce</a><a href="#kontakt">Kontakt</a><a class="btn" href="#objednat">Objednat termín</a></nav></header><main>
+<section class="hero" id="uvod"><div><h1>Dámské kadeřnictví v&nbsp;Hradci Králové</h1><p>Střih, barva a péče pro vlasy, které budou hezké i&nbsp;za měsíc.</p><div><a class="btn" href="#objednat">Objednat termín</a></div></div><div class="ph"><img src="foto/red.jpg" alt="Žena s dlouhými vlnitými měděnými vlasy"></div></section>
+<section class="intro pad"><h2>Nejdřív se ptáme</h2><p>Než vezmeme do ruky nůžky, podíváme se, jak vám vlasy rostou, co s&nbsp;nimi děláte ráno a&nbsp;jak často chcete chodit na odrosty. Podle toho navrhneme střih i&nbsp;odstín.</p></section>
+<section class="sv pad" id="sluzby"><h2>Služby</h2><ul data-cards></ul></section>
+<section class="pr" id="prace"><div class="ph"><img src="foto/two.jpg" alt="Dvě kadeřnice upravují dlouhé blond vlasy" loading="lazy"></div><div class="ph"><img src="foto/copper.jpg" alt="Měděné vlasy v polovičním culíku" loading="lazy"></div></section>
+<section class="bk pad" id="objednat"><h2>Objednat termín</h2><form></form></section></main><footer></footer><script src="base.js"></script></body></html>

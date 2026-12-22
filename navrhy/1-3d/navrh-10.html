@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiamo: Flitry</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Albert+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+:root{--bg:#0b0806;--display:"Yeseva One",Georgia,serif;--text:"Albert Sans",system-ui,sans-serif;--gold:#e2b24f;--r:999px}
+.win{height:78svh;min-height:420px}.hero{height:100svh;min-height:600px;display:grid;align-content:end}
+.top{background:var(--bg);padding-block:12px}
+.hero div,.pan{background:var(--bg)}
+.hero div{padding:30px var(--gut) 34px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+h1{font-size:clamp(28px,3.1vw,46px);max-width:22ch}.pan h2{font-size:clamp(44px,6.2vw,96px)}
+.pan{padding:100px var(--gut)}
+.sv ul{columns:2;column-gap:70px;margin-top:44px}.sv li{break-inside:avoid;padding:0 0 32px}.sv h3{font-size:clamp(28px,3vw,44px);color:var(--gold);margin-bottom:6px}.sv li p{max-width:40ch}
+.sal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:50px;align-items:end}.sal p{font-size:20px}
+.bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px}
+@media(max-width:800px){.sv ul{columns:1}.sal,.bk{grid-template-columns:minmax(0,1fr)}.win{height:56svh;min-height:300px}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><a class="logo" href="#uvod">Tiamo</a><nav><a href="#sluzby">Služby</a><a href="#salon">Salon</a><a class="btn keep" href="#objednat">Objednat</a></nav></header>
+<main>
+<section class="hero" id="uvod"><div><h1>Dámský kadeřnický salon v&nbsp;Hradci Králové</h1><a class="btn" href="#objednat">Objednat termín</a></div></section>
+<section class="pan sv" id="sluzby"><h2>Služby</h2><ul data-services></ul></section><div class="win" data-w="STŘIH"></div>
+<section class="pan sal" id="salon"><h2>Přejeďte rukou po flitrech</h2><p>Stejně jako flitry se i vlasy změní podle toho, jak s nimi zacházíte. Ukážeme vám, jak si účes udržet i doma.</p></section><div class="win" data-w="BARVA"></div>
+<section class="pan bk" id="objednat"><h2>Objednat termín</h2><form data-book></form></section>
+</main><footer class="end"></footer>
+<script src="assets/three.min.js"></script><script src="assets/glyphs.js"></script><script src="assets/kit.js"></script>
+<script>K.go(()=>{
+const S=K.stage({bg:'#0b0806',z:7,fov:34,dpr:1.5,env:{bg:'#a98450',power:.8}});if(!S)return;const T=THREE;
+// jeden flitr: zlatý líc, černý rub
+const cg=(z,c,back)=>{const g=new T.CircleGeometry(1,14);if(back)g.rotateY(Math.PI);g.translate(0,0,z);const n=g.attributes.position.count,a=new Float32Array(n*3),k=new T.Color(c);for(let i=0;i<n;i++)k.toArray(a,i*3);g.setAttribute('color',new T.BufferAttribute(a,3));return g};
+const A=cg(.02,'#f6d488'),B=cg(-.02,'#030202',true),geo=new T.BufferGeometry;for(const n of['position','normal','color']){const a=A.attributes[n].array,b=B.attributes[n].array,c=new Float32Array(a.length+b.length);c.set(a);c.set(b,a.length);geo.setAttribute(n,new T.BufferAttribute(c,3))}{const o=A.attributes.position.count;geo.setIndex([...A.index.array,...[...B.index.array].map(i=>i+o)])}
+const mat=new T.MeshPhysicalMaterial({vertexColors:true,metalness:1,roughness:.24,clearcoat:.6});
+let mesh,C=0,RW=0,sp=0,ang,vel,goal,hold,tilt,px,py;const words=['TIAMO','STŘIH','BARVA'],masks={};
+const mask=w=>{const key=w+C;if(masks[key])return masks[key];const k=6,c=document.createElement('canvas');c.width=C*k;c.height=RW*k*.87;const x=c.getContext('2d',{willReadFrequently:true});let fs=c.height*.62;x.font=`${fs}px "Yeseva One"`;const m=x.measureText(w).width;fs*=Math.min(c.width*.88/m,1.15);x.font=`${fs}px "Yeseva One"`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=fs*.022;x.fillStyle=x.strokeStyle='#fff';const oy=c.height*(w==='TIAMO'?.44:.53);x.fillText(w,c.width/2,oy);x.strokeText(w,c.width/2,oy);const d=x.getImageData(0,0,c.width,c.height).data,o=new Uint8Array(C*RW);
+ for(let r=0;r<RW;r++)for(let i=0;i<C;i++){const X=Math.min(c.width-1,Math.round((i+.5+(r%2)*.5)*k)),Y=Math.min(c.height-1,Math.round((r+.5)*k*.87));o[r*C+i]=d[(Y*c.width+X)*4+3]>110?1:0}return masks[key]=o};
+const build=()=>{const[a,b]=S.half();sp=S.w<760?.05:.066;C=Math.ceil(a*2.12/sp);RW=Math.ceil(b*2.12/(sp*.87));if(mesh){S.scene.remove(mesh);mesh.dispose()}const n=C*RW;mesh=new T.InstancedMesh(geo,mat,n);mesh.frustumCulled=false;S.scene.add(mesh);ang=new Float32Array(n).fill(Math.PI);vel=new Float32Array(n);hold=new Float32Array(n);tilt=new Float32Array(n*2);px=new Float32Array(n);py=new Float32Array(n);
+ for(let i=0;i<n;i++){const r=Math.floor(i/C),c=i%C;px[i]=(c+.5+(r%2)*.5-C/2)*sp;py[i]=(RW/2-r-.5)*sp*.87;tilt[i*2]=(Math.random()-.5)*.15;tilt[i*2+1]=(Math.random()-.5)*.15}goal=mask(cur)};
+let cur='TIAMO',w0=0;const wins=[...document.querySelectorAll('.win')];
+S.onSize(()=>{if(Math.abs(S.w-w0)>2||!mesh){w0=S.w;build()}});document.fonts.load('60px "Yeseva One"','TIAMOŘ').then(()=>{for(const k in masks)delete masks[k];goal=mask(cur)});
+const M=new T.Matrix4,Q=new T.Quaternion,E=new T.Euler,V=new T.Vector3,Z=new T.Vector3;let lx=9,ly=9;
+S.frame((dt,t)=>{const[a,b]=S.half();let w='TIAMO';for(const q of wins)if(q.getBoundingClientRect().top<innerHeight*.9)w=q.dataset.w;if(w!==cur){cur=w;goal=mask(w)}
+ const mx=S.p.x*a,my=S.p.y*b,sx=mx-lx,sy=my-ly,mv=Math.hypot(sx,sy),R=S.w<760?.2:.24;lx=mx;ly=my;const n=C*RW,s=sp*.62;Z.setScalar(s);
+ for(let i=0;i<n;i++){const dx=px[i]-mx,dy=py[i]-my,d=dx*dx+dy*dy;let lift=0;if(d<R*R*2.2&&S.p.moved){const k=1-d/(R*R*2.2);lift=k*.5;if(d<R*R&&mv>.004)hold[i]=2.6+k}
+  hold[i]=Math.max(0,hold[i]-dt);const flip=hold[i]>0?1-goal[i]:goal[i],to=flip*Math.PI;
+  vel[i]+=((to-ang[i])*46-vel[i]*7.5)*dt;ang[i]+=vel[i]*dt;
+  const wave=Math.sin(px[i]*1.4+py[i]*.9+t*1.1)*.07;E.set(ang[i]+tilt[i*2]+wave-dy*lift*2,tilt[i*2+1]+dx*lift*2+S.p.x*.12,0);Q.setFromEuler(E);V.set(px[i],py[i],Math.abs(Math.sin(ang[i]))*.05+lift*.1);M.compose(V,Q,Z);mesh.setMatrixAt(i,M)}
+ mesh.instanceMatrix.needsUpdate=true});
+})</script></body></html>

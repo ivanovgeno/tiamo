@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiamo: Dvě poloviny</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap"><link rel="stylesheet" href="base.css"><style>
+:root{--d:"Schibsted Grotesk",system-ui,sans-serif;--t:"Schibsted Grotesk",system-ui,sans-serif;--bg:#11100e;--line:#35312b}h1,h2,h3{font-weight:500;letter-spacing:-.025em}
+header{display:none}.sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pic{position:sticky;top:0;height:100svh}.pic img{position:absolute;inset:0;opacity:0;transition:opacity .6s}.pic img.on{opacity:1}
+.c{padding:0 clamp(24px,4.4vw,72px)}.c section{padding:clamp(56px,6vw,92px) 0;border-bottom:1px solid var(--line)}.c .first{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:34px 0 52px}
+.first>div:first-child{display:flex;justify-content:space-between;align-items:center}.first .logo{font-size:30px;font-weight:600;text-decoration:none;letter-spacing:-.04em}h1{font-size:clamp(40px,4.5vw,74px)}.first p{font-size:20px;margin:22px 0 32px;max-width:36ch;color:#d5cdc0}
+h2{font-size:clamp(32px,3vw,48px);margin-bottom:26px}.c li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:20px 0;border-top:1px solid var(--line);transition:color .2s,padding .3s}.c li:hover,.c li.on{color:var(--gold);padding-left:14px}.c h3{font-size:25px}.c li p{color:var(--mute);grid-row:2;grid-column:1/-1}.c i{font-style:normal;color:var(--mute)}.txt{font-size:20px;max-width:46ch}
+footer{grid-template-columns:minmax(0,1fr);padding:44px 0;border:0}
+@media(max-width:760px){.sp{grid-template-columns:minmax(0,1fr)}.pic{height:38svh;z-index:5}html{scroll-padding-top:40svh}.c .first{min-height:0;gap:40px;padding-top:26px}.first .btn{display:none}}
+</style></head><body><header></header><div class="sp"><div class="pic" id="pic"></div><main class="c">
+<section class="first" id="uvod" data-p="cut"><div><a class="logo" href="#uvod">Tiamo</a><a class="btn" href="#objednat">Objednat termín</a></div><div><h1>Dámské kadeřnictví v&nbsp;Hradci Králové</h1><p>Vyberte službu, pošlete poptávku a&nbsp;my se ozveme s&nbsp;volným termínem.</p></div></section>
+<section id="sluzby"><h2>Služby a ceny</h2><ul data-list></ul></section>
+<section data-p="darkport" id="prace"><h2>Jak to u nás probíhá</h2><p class="txt">Posadíme vás k&nbsp;zrcadlu a&nbsp;probereme délku, barvu i&nbsp;to, kolik času vlasům ráno dáváte. Cenu znáte dřív, než začneme.</p></section>
+<section id="objednat" data-p="two"><h2>Objednat termín</h2><form></form></section><footer></footer></main></div><script src="base.js"></script>
+<script>{const P=['cut',...S.map(s=>s[2]),'darkport','two'],b=document.getElementById('pic');b.innerHTML=P.map(p=>`<img src="foto/${p}.jpg" alt="" data-n="${p}">`).join('');const set=n=>b.querySelectorAll('img').forEach(i=>i.classList.toggle('on',i.dataset.n===n));set('cut');
+const li=[...document.querySelectorAll('[data-list] li')],hit=i=>{li.forEach(l=>l.classList.toggle('on',l===li[i]));set(S[i][2])};li.forEach((l,i)=>l.onpointerenter=e=>{if(e.pointerType==='mouse')hit(i)});
+const all=[...li,...document.querySelectorAll('[data-p]')];addEventListener('scroll',()=>{const y=innerHeight*(innerWidth<760?.62:.5);let k=null;for(const e of all){const r=e.getBoundingClientRect();if(r.top<=y&&r.bottom>y)k=e}if(!k)return;const i=li.indexOf(k);if(i>=0)hit(i);else{li.forEach(l=>l.classList.remove('on'));set(k.dataset.p)}},{passive:true})}</script></body></html>

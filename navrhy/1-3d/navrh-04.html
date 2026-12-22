@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiamo: Písmena</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500&family=Onest:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+:root{--bg:#0b0907;--display:Unbounded,system-ui,sans-serif;--text:Onest,system-ui,sans-serif;--gold:#e2b052;--r:14px}
+h1,h2,h3{font-weight:300;letter-spacing:-.02em;line-height:1.12}
+.panel{min-height:125svh;padding:0 var(--gut);display:grid;align-items:center}
+.panel>div{width:min(480px,44vw)}
+.panel:nth-of-type(even)>div{justify-self:end}
+.hero{min-height:100svh;align-items:end;padding-bottom:44px}.hero>div{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.hero h1{font-size:clamp(24px,2.8vw,42px);max-width:20ch}
+.panel h2{font-size:clamp(32px,3.6vw,54px);margin-bottom:20px}.panel p{font-size:18px;margin-bottom:14px}.panel li{padding:13px 0;border-top:1px solid var(--line)}
+.panel h3{font-size:19px}.panel li p{margin:4px 0 0;font-size:16px;color:var(--mute)}
+.letters{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:20px;display:flex;gap:4px;padding:5px;background:#17120bE6;border-radius:18px;opacity:0;pointer-events:none;transition:opacity .3s}
+.letters.on{opacity:1;pointer-events:auto}
+.letters a{width:46px;height:46px;display:grid;place-items:center;text-decoration:none;border-radius:13px;font-family:var(--display)}
+.letters a:hover{background:#33270f}.letters a.now{background:var(--gold);color:var(--on-gold)}
+.book{max-width:none}
+@media(max-width:800px){.panel{align-items:end;padding-bottom:110px}.panel>div,.hero>div{width:100%;grid-template-columns:minmax(0,1fr)}.panel:not(.hero)>div{background:#0b0907e0;padding:20px;border-radius:18px;margin-top:62svh}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><a class="logo" href="#uvod" style="font-size:20px">Tiamo</a><nav><a class="keep" href="#o">Objednat</a></nav></header>
+<nav class="letters" aria-label="Sekce"><a href="#t" title="Tvar">T</a><a href="#i" title="Intenzita">I</a><a href="#a" title="Atmosféra">A</a><a href="#m" title="Melír">M</a><a href="#o" title="Objednání">O</a></nav>
+<main>
+<section class="panel hero" id="uvod"><div><h1>Dámský kadeřnický salon v&nbsp;Hradci Králové</h1><a class="btn" href="#o">Objednat termín</a></div></section>
+<section class="panel" id="t"><div><h2>Tvar</h2><p>Střih začíná tím, jak vám vlasy rostou a jak je nosíte.</p><ul><li><h3>Dámský střih</h3><p>Od zkrácení konečků po úplnou změnu.</p></li><li><h3>Foukaná a styling</h3><p>Objem, hladké délky nebo vlny.</p></li></ul></div></section>
+<section class="panel" id="i"><div><h2>Intenzita</h2><p>Kolik barvy unesou vaše vlasy a kolik jí chcete vy.</p><ul><li><h3>Barvení</h3><p>Celé délky, odrosty, přirozený tón.</p></li><li><h3>Regenerace</h3><p>Péče po barvení, teple a slunci.</p></li></ul></div></section>
+<section class="panel" id="a"><div><h2>Atmosféra</h2><p>Křeslo, zrcadlo a čas jen pro vás. Nejdřív si promluvíme, potom teprve stříháme.</p></div></section>
+<section class="panel" id="m"><div><h2>Melír</h2><p>Světlo v délkách, od jemných pramínků po výrazný přechod.</p><ul><li><h3>Melír a balayage</h3><p>Ručně kladené prameny podle pohybu vlasů.</p></li><li><h3>Společenský účes</h3><p>Svatba, ples, focení.</p></li></ul></div></section>
+<section class="panel" id="o"><div><h2>Objednání</h2><form data-book></form></div></section>
+</main><footer class="end"></footer>
+<script src="assets/three.min.js"></script><script src="assets/glyphs.js"></script><script src="assets/kit.js"></script>
+<script>K.go(()=>{
+const S=K.stage({bg:'#0b0907',z:9,fov:34,env:{bg:'#4a3310'}});if(!S)return;const T=THREE;
+const gold=K.gold({roughness:.17}),word='TIAMO',gap=.045,ls=[];let tot=0;for(const c of word)tot+=GLYPHS[c].w+gap;let x=-tot/2;
+for(const c of word){const w=GLYPHS[c].w+gap,m=new T.Mesh(K.glyph(c),gold.clone());m.home=x+w/2;x+=w;m.r=new T.Vector3;m.v=new T.Vector3;m.hov=0;S.scene.add(m);ls.push(m)}
+const secs=['uvod','t','i','a','m','o'].map(i=>document.getElementById(i)),nav=document.querySelector('.letters'),links=[...nav.children];
+let spin=0,spinV=0;K.drag(document.querySelector('main'),d=>{spinV+=d*.02});
+S.frame((dt,t)=>{const mid=scrollY+innerHeight/2;let cur=0;secs.forEach((s,i)=>{if(s.offsetTop<mid)cur=i});
+ nav.classList.toggle('on',cur>0);links.forEach((l,i)=>l.classList.toggle('now',i===cur-1));
+ const[a,b]=S.half(),mob=S.w<800,wide=mob?a*1.86/tot:Math.min(a*1.78/tot,b*2.1);spinV*=Math.exp(-dt*3);spin+=spinV*dt;
+ ls.forEach((m,i)=>{const act=cur===i+1,idle=cur===0;let tx,ty,tz,s;
+  if(idle){tx=m.home*wide;ty=mob?b*.12:b*.12;tz=0;s=wide}
+  else if(act){tx=mob?0:(i%2===0?-a*.44:a*.44);ty=mob?b*.4:0;tz=.6;s=Math.min(mob?b*1.05:b*1.72,a*(mob?1.5:.86)/GLYPHS[word[i]].w)}
+  else{const k=i-(cur-1);tx=(mob?0:(cur%2?-a*.44:a*.44))+k*a*.55;ty=(mob?b*.4:0)+Math.sin(k*2.1)*b*.25;tz=-7-Math.abs(k)*1.5;s=b*1.5}
+  m.position.x=K.damp(m.position.x,tx,4.5,dt);m.position.y=K.damp(m.position.y,ty+Math.sin(t*.9+i)*.05,4.5,dt);m.position.z=K.damp(m.position.z,tz,4.5,dt);const cs=K.damp(m.scale.x,s,4.5,dt);m.scale.setScalar(cs);
+  // pružina: písmeno se odklání od kurzoru
+  const dx=S.p.x*a-m.position.x,dy=S.p.y*b-m.position.y,near=idle?Math.exp(-(dx*dx+dy*dy)/(wide*.35)):0;
+  const gy=idle?S.p.x*.35+dx*near*.45:S.p.x*.7+Math.sin(t*.5)*.25+(act?spin:0),gx=-S.p.y*(idle?.22:.35)-dy*near*.3;
+  m.v.y+=((gy-m.r.y)*38-m.v.y*6)*dt;m.v.x+=((gx-m.r.x)*38-m.v.x*6)*dt;m.r.y+=m.v.y*dt;m.r.x+=m.v.x*dt;m.rotation.set(m.r.x,m.r.y,0);m.position.z+=near*.05;
+  const dim=idle||act?1:.13;m.material.envMapIntensity=K.damp(m.material.envMapIntensity,dim,5,dt)})
+ if(cur===0)spin=K.damp(spin,0,4,dt)});
+})</script></body></html>

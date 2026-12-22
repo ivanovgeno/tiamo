@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiamo, 10 návrhů webu</title>
+<meta name="claude:search" content="Rozcestník deseti interaktivních 3D návrhů webu pro dámský kadeřnický salon Tiamo v Hradci Králové, černá a zlatá. Každý návrh se otevře na celou obrazovku, dá se mezi nimi listovat, označit favority a zkopírovat výběr. Webdesign, koncepty, moodboard.">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--g:#e0b157;--b:#0a0806;--i:#f6ecd8}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--b);color:var(--i);font:17px/1.55 Figtree,system-ui,sans-serif;padding-bottom:110px}
+h1,h2,p{margin:0}h1,h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;line-height:1.05}
+header,main{padding-inline:clamp(16px,4vw,60px)}header{padding-block:56px 40px;display:flex;justify-content:space-between;align-items:end;gap:20px 60px;flex-wrap:wrap}
+h1{font-size:clamp(38px,5vw,72px)}header p{max-width:46ch;color:#cfbf9f}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 28px}
+article a{display:block;overflow:hidden;background:#17110a}article img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}article a:hover img{transform:scale(1.03)}
+article>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding-top:16px;align-items:start}h2{font-size:32px}article p{color:#cfbf9f;max-width:56ch}
+button,.o{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;padding:0 18px;border:1px solid var(--g);background:transparent;color:var(--i);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+button:hover,.on{background:var(--g);color:#120d05}:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#pick{position:fixed;z-index:5;inset:auto 0 0;background:var(--g);color:#120d05;padding:14px clamp(16px,4vw,60px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}#pick button{background:#120d05;color:#f3d48f;border-color:#120d05}
+#view{position:fixed;z-index:10;inset:0;background:var(--b);display:none;grid-template-rows:60px minmax(0,1fr)}#view.open{display:grid}
+#view nav{display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #4b3917}#view nav b{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#view button{min-height:44px;padding:0 14px}
+iframe{border:0;width:100%;height:100%;display:block;background:#0a0806}
+[hidden]{display:none!important}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}#view .t{display:none}#view nav{gap:6px;padding:0 8px}#view button{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Tiamo, 10 návrhů webu</h1><p>Každý návrh je živá stránka: hýbejte myší, táhněte, klikejte a rolujte. Favority si označte a výběr pak zkopírujte jedním tlačítkem.</p></header>
+<main id="grid"></main>
+<div id="pick"><span id="sum" aria-live="polite"></span><button id="copy">Zkopírovat výběr</button></div>
+<div id="view" role="dialog" aria-label="Náhled návrhu"><nav><button id="back">Přehled</button><b id="name"></b><button id="fav"></button><button id="prev" aria-label="Předchozí návrh">←</button><button id="next" aria-label="Další návrh">→</button></nav><div id="slot"></div></div>
+<script>{
+const D=[['Pramen','Clona z tisíců zlatých vlasů se rozhrne kolem jména. Kurzorem ji pročesáváte, rolováním se vlasy vlní a kadeří.'],
+['Střih','Zlatá plocha, obří černé písmo a nůžky, které po kliknutí ustřihnou pramen. Nejvýraznější a nejmodernější z desítky.'],
+['Zrcadlo','Nekonečná chodba osvětlených zrcadel. Rolováním jí procházíte od služby ke službě, světla jdou zhasnout.'],
+['Písmena','Pět zlatých písmen, každé otevírá jednu část webu: Tvar, Intenzita, Atmosféra, Melír, Objednání.'],
+['Salon','Celý salon jako 3D model. Otočíte ho tažením a kliknutím vstoupíte ke křeslu, baru, mycímu boxu nebo na recepci.'],
+['Silueta','Návštěvnice si zkusí délku, vlnu a odstín a zvolený účes se přenese do objednávky. Nejpraktičtější nápad.'],
+['Tekuté zlato','Kapky roztaveného zlata plují přes jméno a pak se rozdělí na šest služeb. Klidné a luxusní.'],
+['Cop','Web se posouvá do strany podél copu, který se vám před očima splétá a končí zlatou gumičkou.'],
+['Vitrína','Otočná vitrína s nástroji v duchu art deco. Každý nástroj představí jednu službu.'],
+['Flitry','Stěna z tisíců flitrů, které se pod kurzorem převracejí mezi zlatou a černou a skládají slova.']];
+const $=i=>document.getElementById(i),two=i=>String(i+1).padStart(2,'0');let F=new Set,cur=-1;try{F=new Set(JSON.parse(localStorage.tiamo||'[]'))}catch(e){}
+const label=i=>F.has(i)?'Favorit ✓':'Označit';
+$('grid').innerHTML=D.map((d,i)=>`<article><a href="#navrh-${i+1}" aria-label="Otevřít návrh ${i+1}, ${d[0]}"><img src="nahledy/${two(i)}.jpg" alt="Úvodní obrazovka návrhu ${d[0]}" ${i>3?'loading="lazy"':''}></a><div><h2>${i+1}. ${d[0]}</h2><button data-f="${i}"></button><p>${d[1]}</p></div></article>`).join('');
+const paint=()=>{document.querySelectorAll('[data-f]').forEach(b=>{const i=+b.dataset.f;b.textContent=label(i);b.classList.toggle('on',F.has(i));b.setAttribute('aria-pressed',F.has(i))});if(cur>=0){$('fav').textContent=label(cur);$('fav').classList.toggle('on',F.has(cur))}
+ const s=[...F].sort((a,b)=>a-b);$('pick').hidden=!s.length;$('sum').textContent='Výběr: '+s.map(i=>`${i+1}. ${D[i][0]}`).join(', ');try{localStorage.tiamo=JSON.stringify(s)}catch(e){}};
+const tog=i=>{F.has(i)?F.delete(i):F.add(i);paint()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)tog(+b.dataset.f)});$('fav').onclick=()=>tog(cur);
+const route=()=>{const m=location.hash.match(/^#navrh-(\d+)$/),i=m?m[1]-1:-1;if(!D[i]){cur=-1;$('view').classList.remove('open');$('slot').innerHTML='';document.body.style.overflow='';return}
+ cur=i;$('view').classList.add('open');document.body.style.overflow='hidden';$('name').innerHTML=`${i+1}/10 <span class="t">${D[i][0]}</span>`;$('slot').innerHTML=`<iframe src="navrh-${two(i)}.html" title="Návrh ${i+1}, ${D[i][0]}"></iframe>`;paint()};
+addEventListener('hashchange',route);const go=i=>location.hash='navrh-'+((i+10)%10+1);$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('back').onclick=()=>location.hash='prehled';
+addEventListener('keydown',e=>{if(cur>=0&&e.key==='Escape')$('back').click()});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('Tiamo, vybrané návrhy: '+$('sum').textContent.replace('Výběr: ',''));$('copy').textContent='Zkopírováno'}catch(e){$('copy').textContent='Označte text a zkopírujte ho'}setTimeout(()=>$('copy').textContent='Zkopírovat výběr',2200)};
+paint();route();
+}</script></body></html>

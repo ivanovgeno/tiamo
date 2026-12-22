@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiamo: Zrcadlo</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Mulish:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+:root{--bg:#060403;--display:Forum,Georgia,serif;--text:Mulish,system-ui,sans-serif;--gold:#e0b25c;--r:4px}
+.s{min-height:150svh;display:grid;justify-items:center;align-items:start}
+.s>div{position:sticky;top:calc(50svh - 235px);height:500px;padding:70px 34px 20px;display:grid;align-content:center;justify-items:center;text-align:center;width:min(390px,80vw);background:#060403;border:1px solid var(--gold);border-radius:200px 200px 0 0}
+h1{font-size:clamp(76px,8vw,116px);color:#fbe7bb}h2{font-size:clamp(38px,3.6vw,52px)}
+.s p{margin-top:16px;font-size:18px}.s .btn{margin-top:28px}
+.one h2{color:#fbe7bb}.sw{background:#060403;position:fixed;z-index:20;right:var(--gut);bottom:26px}
+.bk{min-height:100svh;padding:120px var(--gut) 90px;display:grid;align-content:center;justify-items:center;background:linear-gradient(transparent,#060403 160px)}
+.bk h2{margin-bottom:30px;font-size:clamp(44px,5vw,76px)}.bk>div{width:min(620px,100%)}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><a class="logo" href="#uvod">Tiamo</a><nav><a href="#sluzby">Služby</a><a class="keep" href="#objednat">Objednat</a></nav></header>
+<button class="btn ghost sw" id="sw" aria-pressed="true">Zhasnout světla</button>
+<main>
+<section class="s" id="uvod"><div><h1>Tiamo</h1><p>Dámský kadeřnický salon v&nbsp;Hradci Králové</p><a class="btn" href="#sluzby">Vstoupit do zrcadla</a></div></section>
+<div id="sluzby"></div>
+</main>
+<main><section class="bk" id="objednat"><div><h2>Objednat termín</h2><form data-book></form></div></section></main><footer class="end"></footer>
+<script src="assets/three.min.js"></script><script src="assets/glyphs.js"></script><script src="assets/kit.js"></script>
+<script>
+document.getElementById('sluzby').innerHTML=K.services.map(s=>`<section class="s one"><div><h2>${s[0]}</h2><p>${s[1]}</p></div></section>`).join('');
+K.go(()=>{
+const S=K.stage({bg:'#060403',z:7,fov:42,exposure:1.05,env:{power:.55}});if(!S)return;const T=THREE;
+S.scene.fog=new T.FogExp2('#060403',.05);
+const N=20,GAP=2.3,W=1.55,H=1.25; // oblouk: šířka 2W, rovná část 2H, půlkruh nahoře
+const at=u=>{const a=Math.PI*W,L=4*W-2*W+4*H+a;let d=((u%1)+1)%1*L;if(d<2*H)return[W,-H+d-.6];d-=2*H;if(d<a){const q=d/W;return[Math.cos(q)*W,H+Math.sin(q)*W-.6]}d-=a;if(d<2*H)return[-W,H-d-.6];d-=2*H;return[-W+d,-H-.6]};
+class A extends T.Curve{constructor(k){super();this.k=k}getPoint(u,v=new T.Vector3){const p=at(u);return v.set(p[0]*this.k,(p[1]+.6)*this.k-.6,0)}}
+const XS=[0,-3.95,3.95],Q=N*3,inst=k=>[XS[Math.floor(k/N)],-(k%N)*GAP];
+const m=new T.Matrix4,ring=(k,r,mat,z)=>{const q=new T.InstancedMesh(new T.TubeGeometry(new A(k),120,r,10,true),mat,Q);for(let i=0;i<Q;i++){const[x,y]=inst(i);q.setMatrixAt(i,m.makeTranslation(x,0,y+z))};q.frustumCulled=false;S.scene.add(q)};
+ring(1.09,.085,K.gold({roughness:.16}),0);ring(.93,.03,K.gold({roughness:.1}),.04);
+const band=new T.Shape,hole=new T.Path;for(let i=0;i<=160;i++){const p=at(i/160);band[i?'lineTo':'moveTo'](p[0]*1.09,(p[1]+.6)*1.09-.6);hole[i?'lineTo':'moveTo'](p[0]*.93,(p[1]+.6)*.93-.6)}band.holes.push(hole);
+const bm=new T.InstancedMesh(new T.ShapeGeometry(band),K.black({color:'#120c05',side:2}),Q);for(let i=0;i<Q;i++){const[x,y]=inst(i);bm.setMatrixAt(i,m.makeTranslation(x,0,y-.02))};bm.frustumCulled=false;S.scene.add(bm);
+const B=30,bulbs=new T.InstancedMesh(new T.SphereGeometry(.052,12,8),new T.MeshBasicMaterial({color:'#fff'}),Q*B),pos=[],col=new T.Color;
+for(let i=0;i<Q;i++)for(let j=0;j<B;j++){const p=at((j+.5)/B),I=inst(i),q=[p[0]*1.01+I[0],(p[1]+.6)*1.01-.6,I[1]+.06];pos.push(...q);bulbs.setMatrixAt(i*B+j,m.makeTranslation(...q));bulbs.setColorAt(i*B+j,col.set('#fff'))}bulbs.frustumCulled=false;S.scene.add(bulbs);
+const pg=new T.BufferGeometry;pg.setAttribute('position',new T.Float32BufferAttribute(pos,3));const gc=new Float32Array(Q*B*3);pg.setAttribute('color',new T.BufferAttribute(gc,3));
+const cv=document.createElement('canvas');cv.width=cv.height=128;const c=cv.getContext('2d'),gr=c.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,235,190,1)');gr.addColorStop(.18,'rgba(255,196,100,.45)');gr.addColorStop(1,'rgba(255,150,30,0)');c.fillStyle=gr;c.fillRect(0,0,128,128);
+const glow=new T.Points(pg,new T.PointsMaterial({size:.75,map:new T.CanvasTexture(cv),vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false}));glow.frustumCulled=false;S.scene.add(glow);
+const L=[0,1,2].map(()=>{const l=new T.PointLight('#ffb95a',9,9,1.6);S.scene.add(l);return l});
+let on=1,lv=0;const sw=document.getElementById('sw');sw.onclick=()=>{on=1-on;sw.textContent=on?'Zhasnout světla':'Rozsvítit světla';sw.setAttribute('aria-pressed',!!on)};
+const dive=document.getElementById('objednat');let z=9;
+S.frame((dt,t)=>{lv=K.damp(lv,on,2.5,dt);const end=dive.getBoundingClientRect().top+scrollY-innerHeight*.6,q=K.clamp(scrollY/end),fit=S.w<S.h?9.2:6.4;z=K.damp(z,K.lerp(fit,-(N-8)*GAP,q),5,dt);
+ S.cam.position.set(S.p.x*.55,S.p.y*.35,z);S.cam.lookAt(S.p.x*-.25,S.p.y*-.1,z-9);
+ for(let n=0;n<Q;n++)for(let j=0;j<B;j++){const i=n%N,k=n*B+j,wave=.55+.45*Math.sin(t*2.2-i*.55+Math.sin(j/B*6.28)*1.2),d=Math.max(.06,1-Math.max(0,z+i*GAP)/34),near=K.smooth(.6,3,z+i*GAP),b=(.1+wave)*d*lv;
+  col.setRGB(.06+3.4*b,.04+2.5*b,.02+1.25*b);bulbs.setColorAt(k,col);gc[k*3]=gc[k*3+1]=gc[k*3+2]=b*.6*near}
+ bulbs.instanceColor.needsUpdate=true;pg.attributes.color.needsUpdate=true;
+ L.forEach((l,i)=>{l.position.set(Math.sin(t*.4+i*2)*.9,.8,z-2-i*3);l.intensity=(3+7*lv)})});
+})</script></body></html>

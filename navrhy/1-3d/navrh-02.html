@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiamo: Střih</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Archivo:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+:root{color-scheme:light;--bg:#d6a748;--ink:#0d0a06;--mute:#3f300f;--gold:#0d0a06;--on-gold:#e7bd66;--line:rgba(13,10,6,.35);--display:"Big Shoulders Display",Impact,sans-serif;--text:Archivo,system-ui,sans-serif}
+h1,h2,h3{font-weight:800;line-height:.9;letter-spacing:-.01em}
+#gl{pointer-events:none;z-index:1}main,footer{position:static}.hero,.mid{position:relative;z-index:0}.sv,.bk,footer.end{position:relative;z-index:2}.top{background:var(--bg)}
+.hero{height:100svh;min-height:620px;padding:0 var(--gut) 40px;display:grid;align-content:end;position:relative;cursor:crosshair}
+.hero h1{font-size:min(26.5vw,66svh);line-height:.8;margin:0 0 34px -.03em}
+.hero .low{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.hero p{font-size:20px;font-weight:600;max-width:24ch;line-height:1.35}
+.btn:hover{background:#2b2110}.top .logo{font-weight:800;font-size:32px}
+.sv{background:#0d0a06;color:#f3e4c2;--mute:#b8a57d;clip-path:polygon(0 0,100% 9vw,100% 100%,0 calc(100% - 9vw));padding:calc(9vw + 70px) var(--gut) calc(9vw + 70px);margin-top:-2px}
+.sv h2{font-size:clamp(64px,11vw,170px);color:#e3b455;margin-bottom:40px}
+.sv li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding:16px 0;border-top:2px solid #4b3a17;transition:padding .3s,color .3s}
+.sv li:hover{padding-left:26px;color:#e3b455}.sv h3{font-size:clamp(34px,4.6vw,68px)}.sv li p{color:var(--mute);max-width:44ch}
+.mid{min-height:100svh;display:grid;align-content:center;padding:80px var(--gut)}
+.mid h2{font-size:clamp(56px,9vw,150px);max-width:9ch}.mid p{font-size:20px;max-width:38ch;margin-top:28px}
+.bk{padding:90px var(--gut) 110px;background:#0d0a06;color:#f3e4c2;--ink:#f3e4c2;--mute:#b8a57d;--gold:#e3b455;--on-gold:#0d0a06;--line:rgba(227,180,85,.4);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px}
+.bk h2{font-size:clamp(60px,9vw,140px);color:#e3b455}.bk .btn:hover{background:#f3cd7c}
+footer.end{--bg:#0d0a06;--ink:#f3e4c2;--mute:#b8a57d;color:var(--ink);--line:#4b3a17}
+@media(max-width:800px){.sv li,.bk{grid-template-columns:minmax(0,1fr);gap:8px}.hero h1{font-size:40vw}.mid{align-content:end}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><a class="logo" href="#uvod">Tiamo</a><nav><a href="#sluzby">Služby</a><a href="#salon">Salon</a><a class="btn keep" href="#objednat">Objednat</a></nav></header>
+<main>
+<section class="hero" id="uvod"><h1>Tiamo</h1><div class="low"><a class="btn" href="#objednat">Objednat termín</a><p>Dámský kadeřnický salon v&nbsp;Hradci Králové. Klikněte a střihněte.</p></div></section>
+<section class="sv" id="sluzby"><h2>Služby</h2><ul data-services></ul></section>
+<section class="mid" id="salon"><h2>Přesný střih drží tvar</h2><p>Dobrý střih poznáte doma, když si vlasy poprvé sama umyjete a ony padnou na svoje místo.</p></section>
+<section class="bk" id="objednat"><h2>Objednat termín</h2><form data-book></form></section>
+</main><footer class="end"></footer>
+<script src="assets/three.min.js"></script><script src="assets/glyphs.js"></script><script src="assets/kit.js"></script>
+<script>K.go(()=>{
+const S=K.stage({alpha:true,z:9,fov:34,env:{bg:'#5a4118',power:.8}});if(!S)return;
+const T=THREE,ink=K.black({color:'#0a0806',roughness:.2,metalness:.6}),edge=K.gold({color:'#f2c566',roughness:.12});
+const sc=K.scissors(edge,ink),G=new T.Group();G.add(sc);S.scene.add(G);
+// Černý pramen visí shora; uCut je výška střihu, uFall čas pádu odstřižené části
+const D=`uniform float uX,uTop,uBot,uCut,uFall,uPiece,uWind;`,
+C=`float x=uX+(r.x-.5)*1.15+(r.z-.5)*.2;float z=-.45+(r.y-.5)*.75;float full=uBot+(r.w-.5)*.5;float cut=max(full,uCut+(r.w-.5)*.05);
+ float y0=mix(uTop,cut,uPiece),y1=mix(cut,full,uPiece);float y=mix(y0,y1,t);float sw=clamp((uTop-y)/(uTop-uBot),0.,1.);
+ x+=sin(y*1.1+uTime*.9+r.x)*.09*sw+uWind*sw*sw*.6;x=mix(x,uX+(x-uX)*.72,sw);
+ if(uPiece>.5){float f=uFall*(1.+r.x*.55);float a=(r.z-.5)*f*2.4;float c=mix(y0,y1,.5);vec2 q=vec2(0.,y-c);q=vec2(-q.y*sin(a),q.y*cos(a));x+=q.x+(r.y-.5)*f*2.;y=c+q.y-f*f*4.2;z+=r.w*f;}
+ gShade=mix(.5,1.3,r.y);return vec3(x,y,z);`;
+const mk=p=>{const h=K.hair({count:K.small?900:2200,segs:30,width:.013,color:'#1d1206',dark:'#020100',spec:'#c08a35',gloss:.35,decl:D,curve:C,uniforms:{uX:{value:0},uTop:{value:4},uBot:{value:-3},uCut:{value:-9},uFall:{value:0},uPiece:{value:p},uWind:{value:0}}});S.scene.add(h);return h};
+const top=mk(0),fall=mk(1);let cut=-9,ft=9,open=.32,snap=0,x0=2,base=[2,-.2];
+S.onSize(()=>{const[a,b]=S.half(),m=S.w<800;base=m?[a*.35,-b*.02]:[a*.49,b*.08];G.scale.setScalar(m?.72:.95);for(const h of[top,fall]){h.u.uTop.value=b+1;h.u.uBot.value=-b*.8}});
+const snip=()=>{if(snap>0)return;snap=1};
+document.querySelector('.hero').addEventListener('click',e=>{if(!e.target.closest('a'))snip()});
+let done=false;setTimeout(snip,1600);
+S.frame((dt,t)=>{const v=S.vh,[a,b]=S.half(),hero=1-K.smooth(.3,1,v),far=S.w<800?a*.35:a*.49;
+ // rukou vedené nůžky: v úvodu míří na pramen, při rolování stříhají samy
+ const px=base[0]+S.p.x*.25*hero,py=base[1]+S.p.y*b*.42*hero;
+ G.position.set(px+.55,py-.1+Math.sin(t*.8)*.05,.35);G.rotation.set(-.12+S.p.y*.15,-.25+S.p.x*.3,1.12+S.p.x*.06);
+ if(snap>0){snap=Math.max(0,snap-dt*2.6);if(!done&&snap<.55){done=true;const line=G.position.y+.45*G.scale.x;const now=cut<-8?-9:cut;fall.u.uCut.value=line;fall.u.uBot.value=Math.max(-b*.8,now);ft=line>now?0:9;cut=Math.max(line,now)}if(snap===0)done=false}
+ const auto=.32+Math.sin(v*9)*.18*K.smooth(.05,.3,v);open=snap>0?.34*Math.abs(snap-.5)*2+.01:K.damp(open,auto+S.p.y*.05,8,dt);sc.open(open);
+ ft+=dt;if(ft>1.6&&cut>-8){cut-=dt*.8;if(cut<-b)cut=-9}
+ for(const h of[top,fall]){h.u.uX.value=far-(S.w<800?.1:.55);h.u.uTime.value=t;h.u.uWind.value=K.clamp(S.p.vx*.12,-.5,.5)}
+ top.u.uCut.value=cut;fall.u.uFall.value=ft;fall.visible=ft<2.2;
+ const r=v>1.2?0:-0;S.scene.position.x=r});
+})</script></body></html>

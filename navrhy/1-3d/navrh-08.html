@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiamo: Cop</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+:root{--bg:#090706;--display:Marcellus,Georgia,serif;--text:Figtree,system-ui,sans-serif;--gold:#d8a64c;--r:2px}
+.top{background:none}
+.long{height:420svh;position:relative}.view{position:sticky;top:0;height:100svh;overflow:hidden}.track{display:flex;height:100%;width:300%;will-change:transform}
+.track section{width:33.3334%;height:100%;padding:92px var(--gut) 40px;display:flex;flex-direction:column;justify-content:space-between}
+.jump{position:absolute}
+h1{font-size:clamp(80px,13vw,200px);line-height:.85}
+.low{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}.low p{font-size:21px;max-width:26ch;line-height:1.4}
+.track ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 50px}.track li:nth-child(n+4){margin-top:calc(100svh - 132px - 2*150px - 12px)}.track li{height:150px}.track li:nth-child(n+4){display:grid;align-content:end}
+.track h3{font-size:clamp(24px,2.5vw,38px);margin-bottom:8px}.track li p{color:#cdbd9f;max-width:32ch}
+.track h2{font-size:clamp(44px,6vw,96px);max-width:14ch}.say{font-size:20px;max-width:44ch;align-self:flex-end}
+.bar{position:absolute;left:var(--gut);right:var(--gut);bottom:14px;height:2px;background:#3a2c12}.bar i{display:block;height:100%;background:var(--gold);transform-origin:0 0}
+.bk{position:relative;z-index:2;background:var(--bg);padding:100px var(--gut);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px;border-top:1px solid var(--line)}.bk h2{font-size:clamp(44px,6vw,92px)}
+@media(max-width:800px){.track ul{grid-template-columns:minmax(0,1fr);gap:0}.track li{height:88px}.track li:nth-child(n+4){margin:0}.track li:nth-child(4){margin-top:calc(100svh - 132px - 528px)}.track li p{font-size:16px;line-height:1.35}.track h3{margin-bottom:3px;font-size:22px}.bk{grid-template-columns:minmax(0,1fr)}h1{font-size:27vw}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><a class="logo" href="#uvod">Tiamo</a><nav><a href="#sluzby">Služby</a><a href="#salon">Salon</a><a class="keep" href="#objednat">Objednat</a></nav></header>
+<main><div class="long" id="uvod"><span class="jump" id="sluzby" style="top:160svh"></span><span class="jump" id="salon" style="top:320svh"></span><div class="view"><div class="track">
+<section><h1>Tiamo</h1><div class="low"><p>Dámský kadeřnický salon v&nbsp;Hradci Králové</p><a class="btn" href="#objednat">Objednat termín</a></div></section>
+<section><ul data-services></ul></section>
+<section><h2>Pramen po prameni</h2><p class="say">Začínáme rozhovorem, pokračujeme střihem nebo barvou a končíme až ve chvíli, kdy sedí každý detail.</p></section>
+</div><div class="bar"><i></i></div></div></div>
+<section class="bk" id="objednat"><h2>Objednat termín</h2><form data-book></form></section></main><footer class="end"></footer>
+<script src="assets/three.min.js"></script><script src="assets/glyphs.js"></script><script src="assets/kit.js"></script>
+<script>K.go(()=>{
+const S=K.stage({bg:'#090706',z:7,fov:36,env:{power:.8}});if(!S)return;const T=THREE,G=new T.Group;S.scene.add(G);
+const long=document.querySelector('.long'),track=document.querySelector('.track'),bar=document.querySelector('.bar i');
+const hair=K.hair({count:K.small?4500:12000,segs:84,width:.0125,color:'#bd8024',dark:'#150a02',spec:'#ffd890',gloss:.95,
+ uniforms:{uV:{value:new T.Vector2(3,2)},uOff:{value:0},uA:{value:.5},uTie:{value:10},uPt:{value:new T.Vector3}},decl:'uniform vec2 uV;uniform float uOff,uA,uTie;uniform vec3 uPt;',
+ // okno do nekonečného copu: X je poloha podél copu, x poloha na obrazovce
+ curve:`float X=mix(-uV.x*1.25,uV.x*1.25,t)+uOff;float end=uTie+uV.x*.42+(r.w-.5)*.45;float X2=min(X,end);if(X>end)gW=0.;
+ float b=floor(r.x*2.9999),k=2.1/uA,g=smoothstep(-uV.x*.15,uV.x*1.35,X2);
+ float ph=X2*k*.5+b*2.0944;float A=uA*.80,R=uA*.60;float rr=sqrt(r.y),th=r.z*6.2832+X2*k*.22;
+ vec2 br=vec2(sin(ph)*A+cos(th)*rr*R,sin(ph*2.)*uA*.46+sin(th)*rr*R*.72);
+ float fl=(id-.5);vec2 lo=vec2(fl*uV.y*.72+sin(X2*1.1+r.x*1.6+uTime*.4+fl*3.)*.16,sin(X2*.9+fl*9.+uTime*.3)*.34+(r.y-.5)*.5);
+ float tail=smoothstep(uTie,uTie+uV.x*.4,X2);float pin=exp(-pow((X2-uTie)/.22,2.));
+ vec2 q=mix(lo,br,g);vec2 tq=vec2((r.y-.5)*uA*(.6+2.*tail)+sin(X2*3.+r.z*3.)*.08*tail,(r.z-.5)*uA*1.1);q=mix(q,tq,smoothstep(uTie-.25,uTie+.1,X2));q*=1.-.55*pin;
+ float sx=X2-uOff;float pd=exp(-pow((sx-uPt.x)*1.1,2.));q.x+=uPt.y*pd*.32;q.y+=pd*.22;q.x+=sin(sx*.7+uTime*.6)*.05;
+ float dep=mix(r.y,rr*(.55+.45*smoothstep(-.8,.7,q.y/uA)),g);gShade=mix(.1,1.15,dep*dep);return vec3(sx,q.x,q.y);`});G.add(hair);
+const tie=new T.Group,g=K.gold({roughness:.12});for(let i=-2;i<=2;i++){const r=new T.Mesh(new T.TorusGeometry(.33,.05,18,70),g);r.rotation.y=Math.PI/2;r.position.x=i*.085;tie.add(r)}G.add(tie);
+let rot=0,rv=0,ex=0;{let y=null;const v=document.querySelector('.view');v.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.target.closest('a')){y=e.clientY;e.preventDefault()}});addEventListener('pointermove',e=>{if(y!==null){rv+=(e.clientY-y)*.02;y=e.clientY}});addEventListener('pointerup',()=>y=null)}
+S.frame((dt,t)=>{const p=K.clamp(scrollY/(long.offsetHeight-innerHeight)),[a,b]=S.half();ex=K.damp(ex,p,8,dt);track.style.transform=`translate3d(${-ex*200/3}%,0,0)`;bar.style.transform=`scaleX(${ex})`;
+ const u=hair.u,uA=Math.min(b*.36,.72)*(S.w<800?.39:1);u.uV.value.set(a,b);u.uA.value=uA;u.uTime.value=t;u.uOff.value=ex*a*4;u.uTie.value=a*4.25;u.uPt.value.set(S.p.x*a,S.p.y*b,0);
+ rv*=Math.exp(-dt*3);rot+=rv*dt;rot=K.damp(rot,0,.6,dt);G.rotation.x=rot+S.p.y*.12;G.rotation.z=-.03;G.position.y=.0;
+ tie.position.x=a*4.25-u.uOff.value;tie.scale.setScalar(uA/.72);tie.rotation.x=t*.3;hair.u.uL.value.set(S.p.x*.7,.85,.7)});
+})</script></body></html>

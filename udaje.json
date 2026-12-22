@@ -1,0 +1,30 @@
+{
+  "_navod": "Doplňte údaje salonu a spusťte: node sestavit.js   Ostrou verzi vytvoří: node sestavit.js --ostra",
+  "nazev": "Tiamo",
+  "mesto": "Hradec Králové",
+  "adresa": "",
+  "psc": "",
+  "telefon": "",
+  "email": "",
+  "instagram": "",
+  "domena": "",
+  "provozovatel": "",
+  "ico": "",
+  "formular_url": "",
+  "vlastni_fotky": false,
+  "texty_schvaleny": false,
+  "poukazy": true,
+  "hodiny": { "Pondělí až pátek": "", "Sobota": "", "Neděle": "" },
+  "tym": [],
+  "_tym_vzor": { "jmeno": "", "zamereni": "Střih a barva", "foto": "soubor ve složce web/foto" },
+  "recenze": [],
+  "_recenze_vzor": { "text": "", "jmeno": "", "zdroj": "Google" },
+  "sluzby": [
+    { "nazev": "Střih", "foto": "straight", "popis": "Střih podle toho, jak vám vlasy rostou a kolik času jim ráno dáváte.", "kroky": ["Porada u zrcadla", "Mytí a péče", "Střih a foukaná"], "ceny": { "Krátké vlasy": "", "Po ramena": "", "Dlouhé vlasy": "" } },
+    { "nazev": "Barva", "foto": "swatch", "popis": "Celé délky, odrosty nebo návrat k přirozenému tónu.", "kroky": ["Výběr odstínu podle vzorníku", "Barvení a mytí", "Foukaná"], "ceny": { "Odrosty": "", "Celé délky po ramena": "", "Celé délky, dlouhé vlasy": "" } },
+    { "nazev": "Melír a balayage", "foto": "ash", "popis": "Od jemných pramínků po výrazný přechod. Balayage odrůstá měkce, bez ostré linky.", "kroky": ["Porada nad fotkami", "Zesvětlení a tónování", "Foukaná"], "ceny": { "Melír": "", "Balayage po ramena": "", "Balayage, dlouhé vlasy": "" } },
+    { "nazev": "Regenerace", "foto": "wash", "popis": "Péče pro vlasy unavené barvením a teplem.", "kroky": ["Posouzení stavu vlasů", "Ošetření a masáž hlavy", "Doporučení na doma"], "ceny": { "Samostatné ošetření": "", "Ke střihu nebo barvě": "" } },
+    { "nazev": "Foukaná a styling", "foto": "brush", "popis": "Objem, hladké délky nebo vlny.", "kroky": ["Mytí", "Foukaná na kartáč", "Dokončení žehličkou nebo kulmou"], "ceny": { "Krátké vlasy": "", "Po ramena": "", "Dlouhé vlasy": "" } },
+    { "nazev": "Společenský účes", "foto": "bride", "popis": "Svatba, ples nebo focení.", "kroky": ["Zkouška předem", "Účes v den akce", "Upevnění ozdob a závoje"], "ceny": { "Společenský účes": "", "Svatební účes": "", "Zkouška účesu": "" } }
+  ]
+}

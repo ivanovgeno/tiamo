@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiamo: Pramen</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+:root{--bg:#070504;--display:"Gilda Display",Georgia,serif;--text:Figtree,system-ui,sans-serif;--r:40px;--gold:#dcae5a}
+#gl{background:#070504}.top{background:linear-gradient(#070504e8,#07050499 60%,transparent)}
+section{min-height:100svh;display:grid;align-content:center;padding:110px var(--gut) 80px}
+.hero{justify-items:center;text-align:center}
+.hero h1{font-size:clamp(84px,15vw,230px);line-height:.86;color:#f7e6c0}
+.hero p{font-size:clamp(18px,1.5vw,22px);max-width:24ch;margin:22px 0 30px}
+.sl{width:min(560px,100%)}
+.sl h2,.sal h2,.bk h2{font-size:clamp(38px,4.6vw,68px);margin-bottom:28px}
+.sl li{padding:15px 0;border-bottom:1px solid var(--line)}
+.sl h3{font-size:25px}.sl li p{color:#d6c7a9;margin-top:3px}
+.sal{justify-items:end}.sal div{width:min(500px,100%)}.sal p{font-size:19px;margin-bottom:16px}
+.bk{justify-items:center}.bk>div{width:min(640px,100%)}
+@media(max-width:720px){.hero h1{font-size:26vw}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><a class="logo" href="#uvod">Tiamo</a><nav><a href="#sluzby">Služby</a><a href="#salon">Salon</a><a class="keep" href="#objednat">Objednat</a></nav></header>
+<main>
+<section class="hero" id="uvod"><h1>Tiamo</h1><p>Dámský kadeřnický salon v&nbsp;Hradci Králové</p><a class="btn" href="#objednat">Objednat termín</a></section>
+<section class="sl-w" id="sluzby"><div class="sl"><h2>Co děláme s vlasy</h2><ul data-services></ul></div></section>
+<section class="sal" id="salon"><div><h2>Nejdřív se ptáme, pak stříháme</h2><p>Každá návštěva začíná u zrcadla. Podíváme se, jak vlasy rostou, co nosíte a kolik času jim ráno věnujete.</p><p>Teprve potom bereme do ruky hřeben.</p></div></section>
+<section class="bk" id="objednat"><div><h2>Objednat termín</h2><form data-book></form></div></section>
+</main><footer class="end"></footer>
+<script src="assets/three.min.js"></script><script src="assets/glyphs.js"></script><script src="assets/kit.js"></script>
+<script>K.go(()=>{
+const S=K.stage({bg:'#070504',z:6,fov:40});if(!S)return;
+const N=14,trail=Array.from({length:N},()=>new THREE.Vector3(99,99,0));
+const hair=K.hair({count:K.small?4000:12500,segs:46,width:.0095,color:'#b97a1f',dark:'#120802',spec:'#ffd382',gloss:.85,
+ decl:`uniform vec2 uV;uniform float uPart,uPX,uWave,uCurl;uniform vec3 uTr[${N}];`,
+ curve:`float M=uV.x*1.3;float x=(id*2.-1.)*M+(r.x-.5)*.05;float lock=floor((id+(r.z-.5)*.006)*64.);float lr=fract(sin(lock*12.98)*43758.5);
+ float lx=((lock+.5)/64.*2.-1.)*M;x=mix(x,lx,.62*smoothstep(.1,.95,t));
+ float y=uV.y*1.2-t*uV.y*2.5;float z=(r.y-.5)*.9+(lr-.5)*.5;
+ float ph=lr*6.28+r.x*.55;float amp=smoothstep(.08,.6,t);
+ x+=sin(y*1.7+ph+uTime*.35)*uWave*.13*amp;z+=cos(y*1.7+ph)*uWave*.16*amp;
+ x+=sin(y*5.2+ph)*uCurl*.095*amp;z+=cos(y*5.2+ph)*uCurl*.13*amp;
+ x+=sin(uTime*.5+x*.7+t*2.)*.035*t;
+ float s=lx<uPX?-1.:1.,d=max(0.,s*(x-uPX)),E=M-s*uPX;float op=uPart*smoothstep(-.05,.36,t)*(1.+.05*sin(t*7.+s));
+ x=uPX+s*(op+d*max(.05,1.-op/E));z+=.25*exp(-d*2.)*uPart;
+ for(int i=0;i<${N};i++){vec3 q=uTr[i];float dx=x-q.x,dy=y-q.y;float k=exp(-dx*dx*7.)*exp(-dy*dy*(dy<0.?.7:9.))*q.z;x+=dx*k*.75;z+=k*.09;}
+ gShade=mix(.1,1.15,smoothstep(-.62,.6,z))*mix(.5,1.,lr);return vec3(x,y,z);`,
+ uniforms:{uV:{value:new THREE.Vector2(3,2)},uPart:{value:0},uPX:{value:0},uWave:{value:.3},uCurl:{value:0},uTr:{value:trail}}});
+S.scene.add(hair);S.onSize(()=>{const[a,b]=S.half();hair.u.uV.value.set(a,b)});
+// Každá sekce si drží vlastní rozestup vlasů: [střed, šířka, vlna, kadeř]
+const keys=()=>{const a=hair.u.uV.value.x,m=K.small||S.w<900;return m?[[0,a*.62,.3,0],[0,a*1.08,1.2,0],[0,a*1.08,1,.7],[0,a*.98,.5,.3]]:[[0,a*.5,.35,0],[-a*.5,a*.6,1.5,0],[a*.56,a*.5,.9,1.1],[0,a*.54,.7,.25]]};
+let i=0,acc=0;const part={v:0};
+S.frame((dt,t)=>{const k=keys(),f=K.clamp(S.vh,0,3),a=Math.min(2,Math.floor(f)),b=K.smooth(.15,.85,f-a),g=j=>K.lerp(k[a][j],k[a+1][j],b),u=hair.u;
+ part.v=K.damp(part.v,1,1.5,dt);u.uPX.value=g(0);u.uPart.value=g(1)*part.v;u.uWave.value=g(2);u.uCurl.value=g(3);u.uTime.value=t;
+ const[x,y]=S.half();for(const q of trail)q.z*=Math.exp(-dt*1.5);
+ acc+=dt;if(S.p.moved&&acc>.045){acc=0;trail[i=(i+1)%N].set(S.p.x*x,S.p.y*y,Math.min(1.1,.35+Math.hypot(S.p.vx,S.p.vy)*.4))}
+ u.uL.value.set(.25+S.p.x*.8,.8,.75);S.cam.position.x=S.p.x*.18;S.cam.lookAt(0,0,0)});
+})</script></body></html>

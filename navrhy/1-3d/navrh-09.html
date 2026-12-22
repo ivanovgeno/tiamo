@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiamo: Vitrína</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Josefin+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+:root{--bg:#0a0806;--display:"Poiret One",system-ui,sans-serif;--text:"Josefin Sans",system-ui,sans-serif;--gold:#deb05a}
+body{font-size:18px}h1,h2,h3,.logo{-webkit-text-stroke:.55px currentColor}
+.stage::before{content:'';position:absolute;z-index:1;inset:0 0 auto;height:190px;background:linear-gradient(#0a0806 55%,transparent);pointer-events:none}
+.stage::after{content:'';position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,#0a0806 62%);pointer-events:none}
+.stage{position:relative;height:100svh;min-height:640px;overflow:hidden;display:grid;align-content:space-between;justify-items:center;text-align:center;padding:78px var(--gut) 34px;cursor:grab}.stage:active{cursor:grabbing}
+.stage #gl{position:absolute}.stage>div{position:relative;z-index:1}
+h1{font-size:clamp(28px,2.9vw,44px);pointer-events:none}
+.now{width:100%;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:20px;max-width:900px}
+.now h2{font-size:clamp(40px,5.6vw,84px);color:#f8dfa8}.now p{max-width:44ch;margin:10px auto 18px}
+.ar{width:64px;height:64px;border:1px solid var(--gold);background:#0a0806;cursor:pointer;display:grid;place-items:center;transform:rotate(45deg);transition:background .2s}.ar svg{transform:rotate(-45deg);width:26px;fill:none;stroke:var(--gold);stroke-width:1.6}.ar:hover{background:var(--gold)}.ar:hover svg{stroke:#0a0806}
+.sv{padding:110px var(--gut);max-width:1300px;margin:auto}.sv h2,.bk h2{font-size:clamp(48px,6.4vw,100px);text-align:center;margin-bottom:50px}
+.sv ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:8px}
+.sv li{padding:34px 38px;border:solid var(--line);border-width:0 1px 1px 0;transition:background .25s,color .25s}.sv li:nth-child(even){border-right:0}.sv li:nth-child(n+5){border-bottom:0}.sv li:hover h3{color:inherit}.sv li:hover{background:var(--gold);color:var(--on-gold)}.sv h3{font-size:34px;margin-bottom:8px}
+.bk{padding:110px var(--gut) 130px;background:var(--gold);color:var(--on-gold)}.bk form{margin:auto;--gold:#120d05;--on-gold:#f0c97c;--ink:#120d05;--mute:#4a370f;--line:rgba(18,13,5,.45)}.bk .f input{background:#ebc47a}.bk .btn:hover{background:#38290d}
+@media(max-width:760px){.sv ul{grid-template-columns:minmax(0,1fr)}.sv li{border-right:0!important;border-bottom:1px solid var(--line)!important}.now{grid-template-columns:46px minmax(0,1fr) 46px;gap:14px}.ar{width:46px;height:46px}.now h2{font-size:38px}}
+</style></head><body>
+<header class="top"><a class="logo" href="#uvod" style="font-size:32px">Tiamo</a><nav><a href="#sluzby">Služby</a><a class="keep" href="#objednat">Objednat</a></nav></header>
+<main>
+<section class="stage" id="uvod" tabindex="0" aria-label="Otočná vitrína nástrojů, listujte šipkami"><canvas id="gl" aria-hidden="true"></canvas>
+<div><h1>Dámský kadeřnický salon v&nbsp;Hradci Králové</h1></div>
+<div class="now"><button class="ar" id="pv" aria-label="Předchozí nástroj"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><div aria-live="polite"><h2></h2><p></p><a class="btn" href="#objednat">Objednat termín</a></div><button class="ar" id="nx" aria-label="Další nástroj"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div></section>
+<section class="sv" id="sluzby"><h2>Služby</h2><ul data-services></ul></section>
+<section class="bk" id="objednat"><h2>Objednat termín</h2><form data-book></form></section>
+</main><footer class="end"></footer>
+<script src="assets/three.min.js"></script><script src="assets/glyphs.js"></script><script src="assets/kit.js"></script>
+<script>K.go(()=>{
+const S=K.stage({bg:'#0a0806',z:10,fov:32,exposure:1.05});if(!S)return;const T=THREE,W=S.scene;S.r.shadowMap.enabled=true;S.r.shadowMap.type=T.PCFSoftShadowMap;
+const gold=K.gold({roughness:.18}),blk=K.black({color:'#14100b'}),I=[['Střih','Nůžky vedeme podle toho, jak vlasy rostou a jak je nosíte.',K.scissors(gold,blk),.5],['Barva a melír','Odstín mícháme na míru, od odrostů po jemný přechod.',K.bottle(blk,gold),1.12],['Foukaná','Objem, který vydrží, a hladké délky bez krepatění.',K.dryer(blk,gold),1.05],['Vlny a styling','Kulatý kartáč, teplo a trpělivost. Na všední den i na večer.',K.brush(gold,blk),.92],['Společenský účes','Svatba, ples nebo focení. Když chcete, i se zkouškou předem.',K.comb(gold,gold),.95]];
+const R=3.5,ring=new T.Group;W.add(ring);ring.position.y=-.1;
+const base=new T.Mesh(new T.CylinderGeometry(5.1,5.1,.16,160),K.black({color:'#0a0806',roughness:.3,clearcoat:.5,clearcoatRoughness:.3,envMapIntensity:.3}));base.position.y=-1.72;base.receiveShadow=true;ring.add(base);
+for(const[r,w]of[[5.1,.035],[4.55,.012],[2.35,.02]]){const m=new T.Mesh(new T.TorusGeometry(r,w,10,200),gold);m.rotation.x=Math.PI/2;m.position.y=-1.635;ring.add(m)}
+for(let i=0;i<60;i++){const m=new T.Mesh(new T.BoxGeometry(.02,.012,i%5?.7:1.9),gold);const a=i/60*Math.PI*2;m.position.set(Math.sin(a)*(i%5?1.9:1.35),-1.63,Math.cos(a)*(i%5?1.9:1.35));m.rotation.y=a;ring.add(m)}
+const it=I.map(([,,g,s],i)=>{const h=new T.Group,a=i/5*Math.PI*2;h.position.set(Math.sin(a)*R,0,Math.cos(a)*R);h.rotation.y=a;ring.add(h);const p=K.lathe([[0,0],[.72,0],[.72,.07],[.62,.09],[.62,.26],[.55,.29],[0,.29]],K.black({color:'#14100b',envMapIntensity:.45}),64);p.position.y=-1.64;p.receiveShadow=true;h.add(p);const e=new T.Mesh(new T.TorusGeometry(.59,.016,10,80),gold);e.rotation.x=Math.PI/2;e.rotation.z=0;e.position.y=-1.35;h.add(e);
+ const c=new T.Group;g.scale.setScalar(s);g.position.sub(new T.Box3().setFromObject(g).getCenter(new T.Vector3));c.add(g);h.add(c);c.userData.h=0;return c});
+// vějíř paprsků za vitrínou
+const fan=new T.Group;fan.position.set(0,-1.6,-6.2);W.add(fan);fan.scale.setScalar(.7);const flat=new T.MeshStandardMaterial({color:'#c4923d',metalness:1,roughness:.38}),dk=new T.MeshStandardMaterial({color:'#2a1d0b',metalness:1,roughness:.45});
+for(let i=0;i<=36;i++){const a=(i/36-.5)*Math.PI,l=i%2?6.2:7.6,s=new T.Shape;s.moveTo(-.02,1.7);s.lineTo(-.17,l-.3);s.lineTo(0,l);s.lineTo(.17,l-.3);s.lineTo(.02,1.7);const m=new T.Mesh(new T.ExtrudeGeometry(s,{depth:.06,bevelEnabled:true,bevelSize:.02,bevelThickness:.03,bevelSegments:2}),i%2?dk:flat);m.rotation.z=-a;m.userData.a=a;fan.add(m)}
+const sp=new T.SpotLight('#ffe3b0',420,30,.42,.7,1.8);sp.position.set(2.5,9,8);sp.target.position.set(0,-1,3);sp.castShadow=true;sp.shadow.mapSize.set(1024,1024);sp.shadow.bias=-.0005;W.add(sp,sp.target);const fl=new T.PointLight('#ffb657',26,14,1.6);fl.position.set(0,.5,-3.6);W.add(fl);
+W.traverse(o=>{if(o.isMesh&&o.parent!==fan&&o!==base)o.castShadow=true});
+let idx=0,ang=0,drag=0;const h=document.querySelector('.now h2'),p=document.querySelector('.now p'),show=()=>{const k=((idx%5)+5)%5;h.textContent=I[k][0];p.textContent=I[k][1]};show();
+const go=d=>{idx+=d;show()};document.getElementById('nx').onclick=()=>go(1);document.getElementById('pv').onclick=()=>go(-1);const st=document.querySelector('.stage');st.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+K.drag(st,d=>{drag+=d*.006});addEventListener('pointerup',()=>{const n=Math.round(-drag/(Math.PI*.4)*1.6);if(n)go(n);drag=0});addEventListener('pointercancel',()=>drag=0);
+S.frame((dt,t)=>{ang=K.damp(ang,-idx/5*Math.PI*2+drag,5,dt);ring.rotation.y=ang;const mob=S.w<760,k=((idx%5)+5)%5;
+ it.forEach((c,i)=>{const on=i===k;c.userData.h=K.damp(c.userData.h,on?1:0,4,dt);const q=c.userData.h;c.scale.setScalar(.72+q*.5);c.position.y=-.25+q*.4+Math.sin(t*1.1+i)*.04;c.rotation.y=K.lerp(0,S.p.x*.9+Math.sin(t*.45)*.35,q);c.rotation.x=-S.p.y*.25*q;c.rotation.z=i===0?-.25*q:i===4?.12*q:0});
+ it[0].children[0].open&&it[0].children[0].open(.2+.1*Math.sin(t*2));
+ fan.children.forEach((m,i)=>m.position.z=Math.sin(t*.8+Math.abs(m.userData.a)*3)*.12);
+ S.cam.position.set(S.p.x*.6,mob?2.2:1.5+S.p.y*.3,mob?19:14);S.cam.lookAt(0,mob?-1.4:-1.05,0)});
+})</script></body></html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiamo: Silueta</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+:root{--bg:#0a0706;--display:"Instrument Serif",Georgia,serif;--text:"Instrument Sans",system-ui,sans-serif;--gold:#dba94f;--r:30px}
+.stage{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:30px;padding:90px var(--gut) 40px}
+.stage #gl{position:absolute;cursor:grab}.stage>div{position:relative;z-index:1;grid-column:2;width:min(470px,100%);justify-self:end}
+h1{font-size:clamp(48px,5.4vw,84px)}.stage p{margin:16px 0 30px;font-size:18px}
+.ctl{display:grid;gap:20px;margin-bottom:28px}.ctl label.r{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:6px;font-weight:600}.ctl output{font-weight:400;color:var(--mute)}
+input[type=range]{grid-column:1/-1;appearance:none;width:100%;height:44px;background:linear-gradient(var(--gold),var(--gold)) center/100% 2px no-repeat;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;border-radius:50%;background:var(--gold);border:6px solid #0a0706;box-shadow:0 0 0 2px var(--gold)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--gold);border:5px solid #0a0706;box-shadow:0 0 0 2px var(--gold)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw label{position:relative;cursor:pointer}.sw input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}.sw i{display:block;width:48px;height:48px;border-radius:50%;border:4px solid #0a0706;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s}.sw input:checked+i{box-shadow:0 0 0 2px var(--gold)}.sw input:focus-visible+i{outline:2px solid #fff;outline-offset:4px}.ctl legend{font-weight:600;padding-bottom:10px}
+.sv{padding:120px var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:50px}.sv h2,.bk h2{font-size:clamp(48px,6vw,92px)}
+.sv li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}.sv h3{font-size:32px}.sv li p{color:var(--mute)}
+.bk{padding:110px var(--gut);background:#e0b45f;--ink:#120c05;--mute:#4b3710;--gold:#120c05;--on-gold:#eec77b;--line:rgba(18,12,5,.4);color:var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px}.bk .f input{background:#ecc67c}.bk .btn:hover{background:#33240d}.bk #wish{margin-top:20px;font-size:20px;max-width:30ch}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr);padding-top:60svh}.stage #gl{height:66svh;bottom:auto}.stage>div{grid-column:1;justify-self:start}.sv,.bk,.sv li{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style></head><body>
+<header class="top"><a class="logo" href="#uvod" style="font-size:32px">Tiamo</a><nav><a href="#sluzby">Služby</a><a class="keep" href="#objednat">Objednat</a></nav></header>
+<main>
+<section class="stage" id="uvod"><canvas id="gl" aria-hidden="true"></canvas><div><h1>Vyzkoušejte si nový účes</h1><p>Dámský kadeřnický salon Tiamo, Hradec Králové</p>
+<div class="ctl"><label class="r" for="len">Délka<output id="lo"></output><input type="range" id="len" min="0" max="100" value="68"></label><label class="r" for="wav">Vlna<output id="wo"></output><input type="range" id="wav" min="0" max="100" value="42"></label><fieldset><legend>Odstín</legend><div class="sw" id="sw"></div></fieldset></div>
+<a class="btn" href="#objednat">Chci tenhle účes</a></div></section>
+<section class="sv" id="sluzby"><h2>Služby</h2><ul data-services></ul></section>
+<section class="bk" id="objednat"><div><h2>Objednat termín</h2><p id="wish"></p></div><form data-book></form></section>
+</main><footer class="end"></footer>
+<script src="assets/three.min.js"></script><script src="assets/glyphs.js"></script><script src="assets/kit.js"></script>
+<script>
+const TON=[['Zlatá blond','#c98a2b','#241203','#ffe0a0'],['Medová','#9a5a1c','#1a0b02','#ffc878'],['Měděná','#a03d10','#200802','#ff9d5c'],['Kaštanová','#4f2510','#0c0502','#d58a50'],['Černá','#17120f','#030202','#a08a6a']],$=i=>document.getElementById(i);
+$('sw').innerHTML=TON.map((t,i)=>`<label title="${t[0]}"><input type="radio" name="ton" id="t${i}" value="${i}" aria-label="${t[0]}" ${i?'':'checked'}><i style="background:${t[1]}"></i></label>`).join('');
+const pick=(v,a)=>a.find(q=>v<=q[0])[1],st={l:.68,w:.42,t:0};
+const read=()=>{st.l=$('len').value/100;st.w=$('wav').value/100;st.t=+document.querySelector('[name=ton]:checked').value;const l=pick(st.l,[[.2,'Mikádo'],[.45,'Po ramena'],[.75,'Dlouhé'],[1,'Velmi dlouhé']]),w=pick(st.w,[[.15,'Rovné'],[.5,'Jemné vlny'],[.8,'Vlny'],[1,'Kadeře']]);$('lo').textContent=l;$('wo').textContent=w;$('wish').textContent=`Vaše volba: ${l.toLowerCase()}, ${w.toLowerCase()}, ${TON[st.t][0].toLowerCase()}. Vezmeme ji jako výchozí bod.`};
+document.querySelector('.ctl').addEventListener('input',read);read();
+K.go(()=>{
+const S=K.stage({bg:'#0a0706',z:8.6,fov:30,env:{power:.8}});if(!S)return;const T=THREE,G=new T.Group;S.scene.add(G);
+// Profil obličeje, dívá se doleva
+const P=[[-.50,1.02],[-.63,.82],[-.70,.62],[-.725,.46],[-.70,.36],[-.675,.29],[-.72,.18],[-.80,.06],[-.875,-.035],[-.865,-.09],[-.79,-.115],[-.745,-.14],[-.765,-.19],[-.80,-.24],[-.775,-.285],[-.735,-.302],[-.775,-.335],[-.785,-.385],[-.735,-.44],[-.715,-.475],[-.735,-.54],[-.725,-.625],[-.65,-.70],[-.52,-.725],[-.36,-.70],[-.22,-.74],[-.15,-.90],[-.14,-1.15],[-.20,-1.38],[-.42,-1.58],[-.80,-1.76]];
+const cv=new T.CatmullRomCurve3(P.map(p=>new T.Vector3(p[0],p[1],0)),false,'centripetal'),pts=cv.getPoints(260);
+const sh=new T.Shape(pts.map(p=>new T.Vector2(p.x,p.y)));sh.lineTo(-.8,-2.6);sh.lineTo(1.15,-2.6);sh.lineTo(1.1,-1.75);sh.quadraticCurveTo(.62,-1.5,.56,-1.1);sh.quadraticCurveTo(.52,-.7,.7,-.35);sh.quadraticCurveTo(1.0,.3,.72,.85);sh.quadraticCurveTo(.4,1.3,0,1.28);sh.quadraticCurveTo(-.32,1.25,-.5,1.02);
+const face=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:true,bevelThickness:.26,bevelSize:.05,bevelSegments:10,curveSegments:40}),new T.MeshPhysicalMaterial({color:'#b8924e',metalness:.9,roughness:.42,envMapIntensity:.55,clearcoat:.5,clearcoatRoughness:.4}));face.position.z=-.06;G.add(face);
+const line=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(p.x-.052,p.y,.05))),500,.011,10),K.gold({roughness:.1,emissive:'#7a4d10'}));G.add(line);
+const ring=new T.Mesh(new T.TorusGeometry(1.95,.035,20,220),K.gold({roughness:.14}));ring.position.set(.1,-.12,-1.1);G.add(ring);
+// oko zavřené: jediný oblouk řas; náušnice
+const lash=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([[-.60,.30],[-.55,.262],[-.48,.255],[-.42,.28]].map(p=>new T.Vector3(p[0],p[1],.335))),30,.008,8),line.material);G.add(lash);
+const hair=K.hair({count:K.small?5000:13000,segs:52,width:.0085,uniforms:{uEnd:{value:-1.4},uWave:{value:.4}},decl:'uniform float uEnd,uWave;',
+ curve:`float back=smoothstep(.55,1.,r.z);float side=r.x<.86?1.:-1.;
+ float x0=mix(-.60,.80,pow(r.z,.9));float lk=floor(r.z*17.)+floor(r.y*5.)*31.;float lr=fract(sin(lk*12.98)*43758.5);
+ float vol=.035+r.y*.17;float rx=.86,ry=.86,rz=.60;float q=sqrt(max(.04,1.-pow((x0-.12)/rx,2.)));
+ float h=.40;float a=min(t/h,1.);float be=a*1.62;
+ float sweep=(1.-r.z)*.52*sin(a*1.57)*(1.-.25*r.y);q=sqrt(max(.06,1.-pow((x0+sweep*.75-.14)/.90,2.)));vec3 p;p.y=.42+(ry*q+vol)*cos(be);p.z=side*(rz*max(q,.55)+vol)*sin(be);
+ p.x=x0+sweep+vol*.5*back;
+ float k=max(0.,(t-h)/(1.-h));float yb=.42+(ry*q+vol)*cos(1.62);float en=uEnd+(r.w-.5)*.16+r.z*-.05;
+ p.y=t<h?p.y:mix(yb,en,k);float L=max(0.,yb-en);float dn=k*L;
+ p.x+=.10*sin(min(dn,1.4)*1.5)+.10*back*dn*.5;p.z*=1.-.22*smoothstep(0.,1.2,dn)+.12*smoothstep(1.2,2.6,dn);p.z+=side*.16*smoothstep(.7,1.6,dn);
+ float amp=smoothstep(.12,.7,t)*uWave,ph=lr*2.6+r.y;p.x+=sin(p.y*4.6+ph)*.10*amp;p.z+=cos(p.y*4.6+ph)*.09*amp;
+ p.x+=sin(uTime*.7+p.y*1.3+lr*2.)*.03*k*min(L,1.6);
+ gShade=mix(.22,1.1,r.y)*mix(.6,1.05,lr)*(side<0.?.35:1.);return p;`});G.add(hair);
+let ry=-.12,rv=0;K.drag(document.querySelector('.stage'),d=>rv+=d*.018);const tmp=new T.Color;
+S.frame((dt,t)=>{const u=hair.u,c=TON[st.t],[a,b]=S.half(),mob=S.w<861;u.uTime.value=t;u.uEnd.value=K.damp(u.uEnd.value,K.lerp(-.42,-2.5,st.l),4,dt);u.uWave.value=K.damp(u.uWave.value,st.w*1.15,4,dt);
+ for(const[n,i]of[['uCol',1],['uDark',2],['uSpec',3]])u[n].value.lerp(tmp.set(c[i]),1-Math.exp(-4*dt));
+ rv*=Math.exp(-dt*4);ry=K.clamp(ry+rv*dt,-.75,.75);G.rotation.y=ry+S.p.x*.14;G.rotation.x=-S.p.y*.05;G.position.set(mob?.02:-a*.36,mob?.12:.2,0);G.scale.setScalar(mob?Math.min(1,a/2.05):1.0);u.uL.value.set(-.2+S.p.x*.6,.8,.8)});
+})</script></body></html>

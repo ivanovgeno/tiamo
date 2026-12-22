@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiamo: Tekuté zlato</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Hanken+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+:root{--bg:#060505;--display:"Tenor Sans",system-ui,sans-serif;--text:"Hanken Grotesk",system-ui,sans-serif;--gold:#e0ad4e;--r:999px}
+main,footer{position:static}#gl{z-index:1;pointer-events:none}
+.hero{height:100svh;min-height:560px;position:relative}
+.hero h1{position:absolute;inset:0;display:grid;place-items:center;font-size:27vw;letter-spacing:-.05em;color:#f3e6cb;padding-bottom:4vh}
+.hero .low{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:38px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.hero p{font-size:20px;max-width:24ch;line-height:1.35}
+.sv{height:260svh;position:relative}.sv>div{position:sticky;top:0;height:100svh;min-height:600px;padding:96px var(--gut) 50px;display:grid;grid-template-rows:auto 1fr}
+.sv h2{font-size:clamp(42px,5.4vw,82px)}
+.sv ul{align-self:end;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}.sv li{padding-top:38svh;cursor:default}
+.sv h3{font-size:clamp(20px,1.65vw,26px);min-height:2.1em;display:grid;align-content:end;margin-bottom:10px}.sv li p{font-size:16px;color:var(--mute);min-height:8em}
+.sal{position:relative;min-height:100svh;display:grid;align-content:center;padding:100px var(--gut)}.sal h2{font-size:clamp(46px,7.6vw,124px);max-width:11ch}.sal p{position:relative;z-index:2;margin-top:30px;font-size:20px;max-width:40ch}
+.bk{position:relative;z-index:2;background:var(--gold);color:var(--on-gold);padding:110px var(--gut);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px;--gold:#e0ad4e}
+.bk form{--gold:#120d05;--on-gold:#eec274;--ink:#120d05;--mute:#4a370f;--line:rgba(18,13,5,.4)}.bk .f input{background:#edc67d;border-radius:16px}.bk .btn:hover{background:#38290d}.bk h2{font-size:clamp(46px,6.4vw,100px)}
+footer.end{position:relative;z-index:2}
+@media(max-width:860px){.hero h1{font-size:31vw;padding-bottom:16vh}.sv{height:auto}.sv>div{position:static;height:auto;padding-top:120px}.sv ul{grid-template-columns:repeat(2,minmax(0,1fr))}.sv li{padding-top:150px}.sv li p{min-height:0}.bk{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><a class="logo" href="#uvod">Tiamo</a><nav><a href="#sluzby">Služby</a><a class="keep" href="#objednat">Objednat</a></nav></header>
+<main>
+<section class="hero" id="uvod"><h1>Tiamo</h1><div class="low"><p>Dámský kadeřnický salon v&nbsp;Hradci Králové</p><a class="btn" href="#objednat">Objednat termín</a></div></section>
+<section class="sv" id="sluzby"><div><h2>Služby</h2><ul data-services></ul></div></section>
+<section class="sal" id="salon"><h2>Barva, která sedne k vám</h2><p>Odstín vybíráme podle pleti, očí a toho, jak často chcete chodit na odrosty.</p></section>
+<section class="bk" id="objednat"><h2>Objednat termín</h2><form data-book></form></section>
+</main><footer class="end"></footer>
+<script src="assets/three.min.js"></script><script src="assets/glyphs.js"></script><script src="assets/kit.js"></script>
+<script>K.go(()=>{
+const S=K.stage({alpha:true,dpr:1});if(!S)return;const T=THREE;S.r.setClearColor(0,0);
+S.scene.environment=null;const B=Array.from({length:8},()=>new T.Vector4(0,0,0,.2)),u={uB:{value:B},uA:{value:1},uT:{value:0},uK:{value:.4},uM:{value:new T.Vector2}};
+const q=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:u,blending:T.NoBlending,depthTest:false,vertexShader:'varying vec2 v;void main(){v=position.xy;gl_Position=vec4(position.xy,0.,1.);}',
+fragmentShader:`varying vec2 v;uniform vec4 uB[8];uniform float uA,uT,uK;uniform vec2 uM;
+float sm(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float map(vec3 p){float d=1e3;for(int i=0;i<8;i++)d=sm(d,length(p-uB[i].xyz)-uB[i].w,uK);return d+(sin(p.x*5.+uT*1.1)*sin(p.y*4.3-uT*.8)*sin(p.z*4.+uT))*.022;}
+float bx(vec2 p,vec2 c,vec2 s,float b){vec2 q=abs(p-c)-s;return smoothstep(b,-b,max(q.x,q.y));}
+vec3 env(vec3 r){vec3 c=mix(vec3(.018,.01,.004),vec3(.30,.17,.055),smoothstep(-.7,.9,r.y));vec2 a=vec2(atan(r.x,r.z),r.y);
+ c+=vec3(3.2,2.9,2.4)*bx(a,vec2(-.95,.32),vec2(.26,.42),.07);c+=vec3(2.6,2.2,1.6)*bx(a,vec2(1.25,.15),vec2(.09,.6),.05);c+=vec3(2.,1.75,1.3)*smoothstep(.80,.93,r.y);c+=vec3(.55,.3,.08)*bx(a,vec2(.3,-.5),vec2(.7,.1),.16);c+=vec3(.9,.7,.4)*bx(a,vec2(2.7,.1),vec2(.4,.35),.2);return c;}
+void main(){vec2 uv=v*vec2(uA,1.);vec3 ro=vec3(0,0,4),rd=normalize(vec3(uv,-4.));float t=2.4,d;bool hit=false;float mn=9.;for(int i=0;i<60;i++){d=map(ro+rd*t);mn=min(mn,d);if(d<.0015){hit=true;break;}t+=d*.92;if(t>6.2)break;}
+ if(!hit&&mn>.006){gl_FragColor=vec4(0.);return;}
+ float al=hit?1.:1.-mn/.006;vec3 p=ro+rd*t;vec2 e=vec2(.002,0);vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));
+ vec3 r=reflect(rd,n);r.xy+=uM*.12;r=normalize(r);float f=pow(1.-max(0.,dot(n,-rd)),5.);vec3 F=mix(vec3(1.,.66,.24),vec3(1.),f);
+ vec3 c=env(r)*F;float ao=clamp(map(p+r*.22)/.22,0.,1.);c*=mix(.35,1.,ao);c=c/(c+.75)*1.55;c=pow(c,vec3(.4545));gl_FragColor=vec4(c*al,al);}`}));q.frustumCulled=false;S.scene.add(q);
+S.onSize(()=>{S.r.setPixelRatio(K.small?1:Math.min(1.35,1900/S.w));S.r.setSize(S.w,S.h,false);u.uA.value=S.w/S.h});
+const li=[...document.querySelectorAll('[data-services] li')],hov=li.map(()=>0);let on=-1;li.forEach((l,i)=>{l.onpointerenter=()=>on=i;l.onpointerleave=()=>on=-1});
+const sv=document.getElementById('sluzby'),sal=document.getElementById('salon');const P=B.map(()=>({x:0,y:0,z:0,r:.2}));
+S.frame((dt,t)=>{u.uT.value=t;u.uM.value.set(S.p.x,S.p.y);const A=u.uA.value,H=innerHeight,mob=S.w<861,sr=sv.getBoundingClientRect(),tr=sal.getBoundingClientRect();
+ const m1=K.smooth(H*.85,H*.15,sr.top),m2=K.smooth(H*.5,H*.1,tr.top),k=mob?.62:1;
+ for(let i=0;i<8;i++){let x,y,z=0,r;const a=t*.32+i*.9;
+  // 0: jedna velká kapka, 1: šest kapek nad službami, 2: vlna vpravo
+  const h=[((i*3%7)/6-.5)*A*1.5+Math.sin(a*1.1)*.2,(i%2?-.34:.42)+Math.cos(a*.9+i)*.14,Math.sin(a+i)*.2,(.13+.06*Math.sin(i*2.3))*k*(mob?.85:1.1)];
+  let s=h;if(i<6){const b=li[i].getBoundingClientRect();hov[i]=K.damp(hov[i],on===i?1:0,7,dt);const cy=mob?b.top+80:b.top+H*.19;s=[((b.left+b.width/2)/S.w*2-1)*A,1-cy/H*2+Math.sin(t*1.1+i)*.018,0,(mob?.12:Math.min(.155,b.width/S.w*A*.62))*(1+hov[i]*.42)]}else s=[0,3,0,.05];
+  const w=[A*(mob?.2:.52)+Math.sin(a*1.2+i)*.32*k,Math.cos(a+i*1.7)*.55*k-(mob?.5:0),Math.cos(i*3.+t*.2)*.2,(.2+.06*Math.cos(i*1.9))*k];
+  [x,y,z,r]=[0,1,2,3].map(j=>K.lerp(K.lerp(h[j],s[j],m1),w[j],m2));
+  if(i===7&&m1<.5||i===7&&m2>.5){x=S.p.x*A;y=S.p.y;z=.12;r=.13*k}
+  const q=P[i],f=m1>.9&&m2<.1?14:5;q.x=K.damp(q.x,x,f,dt);q.y=K.damp(q.y,y,f,dt);q.z=K.damp(q.z,z,f,dt);q.r=K.damp(q.r,r,f,dt);B[i].set(q.x,q.y,q.z,q.r)}
+ u.uK.value=K.damp(u.uK.value,K.lerp(mob?.16:.42,.05,m1*(1-m2)),5,dt)});
+})</script></body></html>

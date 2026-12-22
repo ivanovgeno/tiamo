@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiamo: Černobílý</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"><link rel="stylesheet" href="base.css"><style>
+:root{--d:Archivo,system-ui,sans-serif;--t:Archivo,system-ui,sans-serif;--bg:#000;--line:#333}h1,h2,h3,.logo{font-weight:700;font-stretch:125%;letter-spacing:-.035em;line-height:.98}
+.b{position:relative;min-height:100svh;display:grid;align-content:end;padding:0 var(--g) 60px;isolation:isolate;overflow:hidden}.b>img{position:absolute;inset:0;z-index:-2;filter:grayscale(1)}.b::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 30%,#000d)}
+.hero{min-height:calc(100svh - 78px)}h1{font-size:clamp(42px,6.9vw,118px);max-width:12ch}.b .btn{margin-top:32px;justify-self:start}
+h2{font-size:clamp(42px,6.4vw,108px)}.b p{font-size:20px;max-width:44ch;margin-top:18px}
+.sv li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:26px;align-items:baseline;border-top:1px solid var(--line);padding:22px 0;transition:background .2s,color .2s,padding .3s}.sv li:hover{background:var(--gold);color:#000;padding-inline:20px}.sv li:hover p,.sv li:hover i{color:#000}.sv ul{margin-top:44px;border-bottom:1px solid var(--line)}.sv h3{font-size:clamp(26px,3.3vw,54px)}.sv p{color:var(--mute)}.sv i{font-style:normal;color:var(--gold);font-weight:600}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.pr .ph{aspect-ratio:3/4}.pr img{filter:grayscale(1);transition:filter .5s,transform .8s}.pr .ph:hover img{filter:none}
+.bk{background:var(--gold);color:#0d0a05;--ink:#0d0a05;--bg:#d9b671;--mute:#4b3a18;--line:#6d5628;--gold:#c9a25a;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px}.bk .btn{background:#0d0a05;color:#fff;border-color:#0d0a05}.bk h2{font-size:clamp(42px,5.4vw,88px)}
+@media(max-width:760px){.b>img{object-position:62% 50%}.hero{min-height:calc(100svh - 128px)}.hero .btn{display:none}.sv li{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.sv li p{grid-row:2;grid-column:1/-1}.pr{grid-template-columns:1fr 1fr}.pr .ph:last-child{display:none}.bk{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><header><a class="logo" href="#uvod">Tiamo</a><nav><a href="#sluzby">Služby</a><a href="#prace">Naše práce</a><a href="#kontakt">Kontakt</a><a class="btn" href="#objednat">Objednat termín</a></nav></header><main>
+<section class="b hero" id="uvod"><img src="foto/bwdry.jpg" alt="Kadeřnice fouká vlasy kulatým kartáčem"><h1>Dámské kadeřnictví v&nbsp;Hradci Králové</h1><a class="btn" href="#objednat">Objednat termín</a></section>
+<section class="sv pad" id="sluzby"><h2>Služby</h2><ul data-list></ul></section>
+<section class="b"><img src="foto/bwbasin.jpg" alt="Řada mycích křesel" loading="lazy"><h2>Lehněte si</h2><p>K&nbsp;barvení i&nbsp;regeneraci patří mytí s&nbsp;masáží hlavy. Nespěcháme na něj.</p></section>
+<section class="pr" id="prace"><div class="ph"><img src="foto/seated.jpg" alt="Dlouhé tmavé vlny" loading="lazy"></div><div class="ph"><img src="foto/copper.jpg" alt="Měděné vlasy v polovičním culíku" loading="lazy"></div><div class="ph"><img src="foto/ash.jpg" alt="Popelavé vlny" loading="lazy"></div></section>
+<section class="bk pad" id="objednat"><h2>Objednat termín</h2><form></form></section></main><footer></footer><script src="base.js"></script></body></html>
